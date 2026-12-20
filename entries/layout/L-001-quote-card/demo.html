@@ -6,8 +6,8 @@
 <title>L-001 金句卡 · 样片</title>
 <style>
   html,body{margin:0;height:100%;background:#111;overflow:hidden}
-  #wrap{position:fixed;inset:0;display:grid;place-items:center}
-  #stage{position:relative;width:960px;height:540px;transform-origin:center;overflow:hidden;
+  #wrap{position:fixed;inset:0;overflow:hidden}
+  #stage{position:absolute;left:50%;top:50%;width:960px;height:540px;transform-origin:center;overflow:hidden;
          background:#FAF9F6;color:#1D1D1F;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif}
   .frame{position:absolute;inset:52px 72px;border:1px solid #E5E3DC;border-radius:20px;background:#FFF;
          padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;
@@ -58,7 +58,7 @@ function render(t) {
 }
 
 const stage = $('stage');
-function fit() { const s = Math.min(innerWidth / 960, innerHeight / 540); stage.style.transform = `scale(${s})`; }
+function fit() { const s = Math.min(innerWidth / 960, innerHeight / 540); stage.style.transform = `translate(-50%,-50%) scale(${s})`; }
 addEventListener('resize', fit); fit();
 const q = new URLSearchParams(location.search);
 let playing = !q.has('t'), t0 = performance.now(), offset = 0;

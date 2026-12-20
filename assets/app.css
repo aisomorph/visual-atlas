@@ -7,6 +7,7 @@
   :root{ --bg:#141416; --panel:#1d1d20; --line:#2c2c30; --text:#ececef; --muted:#9a9aa2; --accent:#6b9bff; --accent-soft:#1e2a44; }
 }
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 html,body{margin:0;background:var(--bg);color:var(--text);
   font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
 a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}

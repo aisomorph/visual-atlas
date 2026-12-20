@@ -6,8 +6,8 @@
 <title>S-002 暗场科技 · 样片</title>
 <style>
   html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
-  #wrap{position:fixed;inset:0;display:grid;place-items:center}
-  #stage{position:relative;width:960px;height:540px;transform-origin:center;overflow:hidden;
+  #wrap{position:fixed;inset:0;overflow:hidden}
+  #stage{position:absolute;left:50%;top:50%;width:960px;height:540px;transform-origin:center;overflow:hidden;
          background:#0B0E17;color:#F1F5F9;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif}
   .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(148,163,184,.06) 1px,transparent 1px),
            linear-gradient(90deg,rgba(148,163,184,.06) 1px,transparent 1px);background-size:48px 48px}
@@ -83,7 +83,7 @@ function render(t) {
 }
 
 const stage = $('stage');
-function fit() { const s = Math.min(innerWidth / 960, innerHeight / 540); stage.style.transform = `scale(${s})`; }
+function fit() { const s = Math.min(innerWidth / 960, innerHeight / 540); stage.style.transform = `translate(-50%,-50%) scale(${s})`; }
 addEventListener('resize', fit); fit();
 const q = new URLSearchParams(location.search);
 let playing = !q.has('t'), t0 = performance.now(), offset = 0;
