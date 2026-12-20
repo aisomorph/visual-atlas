@@ -3,8 +3,12 @@ L-001	layout	金句卡	Editorial Quote Card	金句与观点	A	quote,editorial,ty
 L-002	layout	三步骤流程	3-Step Horizontal Flow	流程与步骤	A	steps,process,3-column,cards,flow,步骤,流程,三栏	顶部总标题 + 下方三栏等宽编号卡片，卡片按 01 → 02 → 03 顺序错峰点亮并用箭头串联，一目了然。
 M-001	motion	数字跳动	Count-up + Emphasis	数据与计数	A	count-up,number,data,overshoot,white-box,数字,计数,白模	白模动效：核心数字从 0 快起慢落滚动至目标值，定格瞬间伴随轻微放大回弹与下方进度条同步拉满。
 M-002	motion	口播缩成画中画	Talking-head to Circular PiP	录屏与口播	A	pip,overlay,talking-head,circle,morph,white-box,口播,画中画,白模	白模动效：全屏口播画面平滑缩小并裁切为圆形悬浮到左下角，同时主画布顺势让出空间展示演示卡片，结尾再还原。
+M-003	motion	iOS 储存空间已满弹窗	iOS Storage Almost Full Alert	iOS 原生交互	A	ios,iphone,alert,storage,hook,popup,内存已满,痛点钩子,系统弹窗	复刻 iPhone 最让人焦虑的「储存空间几乎已满」系统毛玻璃弹窗：背景渐暗虚化，弹窗以 1.15→1.0 原生弹性砸入并轻微震动提醒。
+M-004	motion	iPhone 储存空间释放条	iOS Storage Bar Cleanup	iOS 原生交互	A	ios,iphone,storage,bar-chart,cleanup,usb,储存空间,释放内存,手机U盘	复刻 iPhone「设置 → iPhone 储存空间」彩色分段进度条：照片区从爆满 126.4 GB 一键导出到 U 盘，红色段丝滑收缩并弹出绿色释放提示。
+M-005	motion	灵动岛识别与容量读写	Dynamic Island USB & Capacity Compare	iOS 原生交互	A	ios,dynamic-island,usb,compare,capacity,灵动岛,真实容量,虚标对比,吐槽视频	顶部 iOS 灵动岛弹性展开提示「已接入手机 U 盘」，下方左右同步演练「真实容量满速写入」vs「低价扩容盘写入溢出报错」。
 S-001	style	水墨写意	Ink Wash	东方传统	A	ink,chinese,minimal,rice-paper,calligraphy,seal,水墨,宣纸,国风	宣纸米白底色搭配浓淡晕染墨迹、朱红印章与留白排版，克制雅致，适合人文、历史与哲学类知识短片。
 S-002	style	暗场科技	Aurora Glass	科技未来	A	dark,glassmorphism,aurora,tech,ai,neon,暗场,毛玻璃,极光	深曜石暗底搭配缓慢流动的青紫极光柔光与半透明磨砂玻璃卡片，信息对比度高，适合 AI、算法与前沿科技题材。
+S-003	style	iOS 原生毛玻璃	iOS Native HIG Glass	系统界面	A	ios,iphone,apple,hig,glass,mobile,ui,苹果,原生界面,毛玻璃	严格遵循 Apple HIG 的 iOS 原生系统风格：#F2F2F7 浅灰底、纯白圆角分组卡片、0.5px 细分割线、毛玻璃导航与系统红蓝绿语义色。
 MP-001	motion	弹性入场	Pop-in	动态图形 · 入场与文字	A	pop,pop-in,spring,bounce,scale,icon,badge,entrance	元素弹跳着出现
 MP-002	motion	交错动画	Stagger	动态图形 · 入场与文字	A	stagger,sequence,delay,cascade,bar-chart,list,entrance	多个元素错开时间依次出现
 MP-003	motion	放射爆发	Burst	动态图形 · 入场与文字	A	burst,explosion,radial,like,heart,celebrate,accent,sparkle	元素出现时向外迸出线条和圆点

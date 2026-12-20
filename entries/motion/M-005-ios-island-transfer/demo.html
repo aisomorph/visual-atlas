@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M-005 灵动岛识别与容量读写 · 样片</title>
+<style>
+  html,body{margin:0;height:100%;background:#111;overflow:hidden}
+  #wrap{position:fixed;inset:0;overflow:hidden}
+  #stage{position:absolute;left:50%;top:50%;width:960px;height:540px;transform-origin:center;overflow:hidden;
+         background:#F2F2F7;color:#000;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif}
+  /* 顶部灵动岛 */
+  .island{position:absolute;left:50%;top:28px;transform:translateX(-50%);background:#000;color:#FFF;
+          border-radius:99px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;
+          box-shadow:0 12px 32px rgba(0,0,0,.22);padding:0 18px;box-sizing:border-box}
+  .i-left{display:flex;align-items:center;gap:10px;white-space:nowrap;opacity:0}
+  .i-dot{width:10px;height:10px;border-radius:50%;background:#34C759;box-shadow:0 0 8px #34C759}
+  .i-right{font:600 12px/1 ui-monospace,Menlo,monospace;color:#34C759;white-space:nowrap;opacity:0}
+
+  /* 双栏对比区 */
+  .cols{position:absolute;left:56px;right:56px;top:124px;bottom:44px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .card{background:#FFF;border-radius:22px;padding:28px 28px 24px;box-shadow:0 10px 30px rgba(0,0,0,.05);
+        border:2px solid transparent;display:flex;flex-direction:column;justify-content:space-between}
+  .card.ok{border-color:#34C759}
+  .card.err{border-color:#FF3B30;background:#FFF7F7}
+  .tag{display:inline-block;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;width:fit-content}
+  .t-real{background:#E7F8ED;color:#1D8F44}
+  .t-fake{background:#FDECEC;color:#D92D20}
+  .card h2{margin:12px 0 4px;font-size:24px;letter-spacing:-.01em}
+  .sub{color:#8E8E93;font-size:14px;margin:0}
+  .num{font:800 44px/1 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;margin:24px 0 12px}
+  .num small{font-size:18px;color:#8E8E93;font-weight:600}
+  .track{height:14px;border-radius:99px;background:#E5E5EA;overflow:hidden}
+  .fill{height:100%;border-radius:99px;width:0%}
+  .f-real{background:#007AFF}
+  .f-real.done{background:#34C759}
+  .f-fake{background:#FF9500}
+  .f-fake.fail{background:#FF3B30}
+  .status{margin-top:16px;font-size:15px;font-weight:600;color:#6E6E73;min-height:22px}
+  .status.ok{color:#1D8F44}
+  .status.err{color:#FF3B30}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="island" id="island">
+    <div class="i-left" id="iL"><span class="i-dot"></span><span><b>KHYP 手机 U 盘</b> · 已接入</span></div>
+    <div class="i-right" id="iR">USB-C 读写测试</div>
+  </div>
+  <div class="cols">
+    <div class="card" id="cReal">
+      <div>
+        <span class="tag t-real">真实足容 · KHYP</span>
+        <h2>标称 128 GB</h2>
+        <p class="sub">真材实料芯片 · 写入多少存多少</p>
+      </div>
+      <div>
+        <div class="num"><span id="rVal">0.0</span> <small>/ 128 GB</small></div>
+        <div class="track"><div class="fill f-real" id="rBar"></div></div>
+        <div class="status" id="rSt">等待接入…</div>
+      </div>
+    </div>
+    <div class="card" id="cFake">
+      <div>
+        <span class="tag t-fake">低价虚标扩容盘</span>
+        <h2>标称 1 TB（实为 16G 改标）</h2>
+        <p class="sub">超过真实容量后循环覆盖丢失</p>
+      </div>
+      <div>
+        <div class="num"><span id="fVal">0.0</span> <small>/ 1024 GB</small></div>
+        <div class="track"><div class="fill f-fake" id="fBar"></div></div>
+        <div class="status" id="fSt">等待接入…</div>
+      </div>
+    </div>
+  </div>
+</div></div>
+<script>
+const CYCLE = 5.4;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const outCubic = p => 1 - Math.pow(1 - p, 3);
+const outBack = (p, s = 1.5) => 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2);
+const inOutCubic = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const $ = id => document.getElementById(id);
+
+function render(t) {
+  // 灵动岛展开与收回
+  const iOpen = outBack(seg(t, 0.22, 0.72));
+  const iClose = inOutCubic(seg(t, 4.75, 5.2));
+  const im = iOpen * (1 - iClose);
+  $('island').style.width = `${lerp(126, 440, im).toFixed(1)}px`;
+  $('island').style.height = `${lerp(34, 56, im).toFixed(1)}px`;
+  const txtVis = clamp((im - 0.55) / 0.45);
+  $('iL').style.opacity = txtVis;
+  $('iR').style.opacity = txtVis;
+
+  // 左侧：真实容量稳定写满 128 GB
+  const pReal = outCubic(seg(t, 0.85, 3.35));
+  const rGb = 128 * pReal;
+  $('rVal').textContent = rGb.toFixed(1);
+  $('rBar').style.width = `${(pReal * 100).toFixed(1)}%`;
+  const rDone = pReal >= 0.999;
+  $('rBar').classList.toggle('done', rDone);
+  $('cReal').classList.toggle('ok', rDone);
+  $('rSt').className = 'status' + (rDone ? ' ok' : '');
+  $('rSt').textContent = t < 0.85 ? '准备写入…' : rDone ? '✓ 128 GB 全部写入且校验通过' : '高速写入中，零掉速…';
+
+  // 右侧：虚标盘写到 16 GB 卡死报错
+  const pFake = outCubic(seg(t, 0.85, 1.85));
+  const fGb = 16.0 * pFake;
+  const fFail = t >= 1.85;
+  $('fVal').textContent = fGb.toFixed(1);
+  $('fBar').style.width = `${(pFake * 18).toFixed(1)}%`;
+  $('fBar').classList.toggle('fail', fFail);
+  $('cFake').classList.toggle('err', fFail);
+  $('fSt').className = 'status' + (fFail ? ' err' : '');
+  $('fSt').textContent = t < 0.85 ? '准备写入…' : fFail ? '✕ 写入失败！超出 16G 实际芯片，文件已损坏' : '正在写入…';
+
+  const pShake = seg(t, 1.85, 2.2);
+  const sx = pShake > 0 && pShake < 1 ? Math.sin(pShake * Math.PI * 6) * (1 - pShake) * 6 : 0;
+  $('cFake').style.transform = `translateX(${sx.toFixed(1)}px)`;
+}
+
+const stage = $('stage');
+function fit() { const s = Math.min(innerWidth / 960, innerHeight / 540); stage.style.transform = `translate(-50%,-50%) scale(${s})`; }
+addEventListener('resize', fit); fit();
+const q = new URLSearchParams(location.search);
+let playing = !q.has('t'), t0 = performance.now(), offset = 0;
+addEventListener('message', e => {
+  if (e.data === 'pause' && playing) { playing = false; offset += (performance.now() - t0) / 1000; }
+  if (e.data === 'play' && !playing) { playing = true; t0 = performance.now(); loop(); }
+});
+function loop() { if (!playing) return; render((offset + (performance.now() - t0) / 1000) % CYCLE); requestAnimationFrame(loop); }
+if (q.has('t')) render(+q.get('t') % CYCLE); else loop();
+</script>
+</body>
+</html>

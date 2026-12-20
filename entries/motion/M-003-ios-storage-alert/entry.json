@@ -1,0 +1,43 @@
+{
+  "id": "M-003",
+  "type": "motion",
+  "name": {
+    "zh": "iOS 储存空间已满弹窗",
+    "en": "iOS Storage Almost Full Alert"
+  },
+  "category": "iOS 原生交互",
+  "tags": ["ios", "iphone", "alert", "storage", "hook", "popup", "内存已满", "痛点钩子", "系统弹窗"],
+  "scenes": ["3秒痛点开头", "手机U盘营销", "存储焦虑共鸣"],
+  "reuse": "A",
+  "summary": "复刻 iPhone 最让人焦虑的「储存空间几乎已满」系统毛玻璃弹窗：背景渐暗虚化，弹窗以 1.15→1.0 原生弹性砸入并轻微震动提醒。",
+  "ask": "请用 M-003 iOS 储存空间已满弹窗做 3 秒开头钩子：弹窗以 iOS 原生 spring 从 1.15 倍缩回 1.0，配合 0.25s 轻震动和右侧「设置」按钮点击高亮。",
+  "prompt": "iOS native system alert animation (M-003 Storage Almost Full): Dim background photo grid with dark scrim (0→0.42 opacity), pop in authentic Apple frosted-glass Alert dialog (14px radius, 0.5px dividers) using iOS spring scale 1.16→1.0 over 0.32s, trigger subtle horizontal warning shake at t=1.2s, highlight tap press on bold blue 'Settings' button before dismissing.",
+  "config": {
+    "duration_s": 4.4,
+    "easing": "iOS Spring（scale 1.16→1.0，无回弹过冲） + 正弦衰减震动",
+    "rhythm": "0.5s 相册停顿 → 0.32s 弹窗原生弹出 → 1.3s 停顿+轻微震动提醒 → 0.35s 点击按钮反馈 → 0.45s 淡出",
+    "keyframes": [
+      { "t": 0.45, "what": "背景遮罩渐暗至 42%，弹窗从 scale 1.16 弹性落至 1.0" },
+      { "t": 1.35, "what": "弹窗轻微左右震动（±4px 衰减）强化焦虑感" },
+      { "t": 2.65, "what": "「设置」按钮出现灰色按压高亮态" },
+      { "t": 3.65, "what": "弹窗缩小淡出，循环重置" }
+    ],
+    "spec": [
+      "iOS 原生 Alert 不是从小到大，而是从 1.15–1.18 快速收拢到 1.0（同时 opacity 0→1）",
+      "弹窗宽度 270pt（放大演示时按等比放大），圆角 14px，底部双按钮用 0.5px 细线分隔",
+      "右侧主按钮「设置」加粗 #007AFF，按压态背景变为 rgba(0,0,0,0.08)"
+    ]
+  },
+  "demo": "demo.html",
+  "refs": [],
+  "source": {
+    "platform": "iOS 原生交互复刻",
+    "title": "KHYP 手机 U 盘痛点钩子动效",
+    "url": "",
+    "author": "aisomorph",
+    "captured": "2026-12-20",
+    "license": "个人视觉图鉴自建"
+  },
+  "notes": "手机 U 盘和存储类视频最强的 3 秒痛点钩子，文案里的容量数字可按剧本自由替换。",
+  "created": "2026-12-20"
+}

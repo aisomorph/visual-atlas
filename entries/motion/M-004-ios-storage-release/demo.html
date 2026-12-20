@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M-004 iPhone 储存空间释放条 · 样片</title>
+<style>
+  html,body{margin:0;height:100%;background:#111;overflow:hidden}
+  #wrap{position:fixed;inset:0;overflow:hidden}
+  #stage{position:absolute;left:50%;top:50%;width:960px;height:540px;transform-origin:center;overflow:hidden;
+         background:#F2F2F7;color:#000;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif;
+         padding:44px 72px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:18px}
+  .top-row{display:flex;justify-content:space-between;align-items:flex-end}
+  .top-row h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.02em}
+  .freed{padding:7px 14px;border-radius:99px;background:#E7F8ED;color:#1D8F44;font-size:15px;font-weight:700;
+         border:1px solid #B7EBC7;opacity:0;transform:scale(.85)}
+  .card{background:#FFF;border-radius:18px;padding:28px 30px;box-shadow:0 8px 28px rgba(0,0,0,.04)}
+  .meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+  .meta b{font-size:20px}
+  .usage{font:600 18px/1 -apple-system,sans-serif;font-variant-numeric:tabular-nums;color:#8E8E93}
+  .usage strong{color:#FF3B30;font-size:22px}
+  .usage.ok strong{color:#34C759}
+  .bar{height:28px;border-radius:8px;background:#E5E5EA;overflow:hidden;display:flex;gap:2px;padding:2px}
+  .seg{height:100%;border-radius:5px;transition:none}
+  .s-photo{background:#FF3B30}
+  .s-app{background:#FF9500;width:16%}
+  .s-msg{background:#34C759;width:8%}
+  .s-sys{background:#AEAEB2;width:10%}
+  .legend{display:flex;gap:22px;margin-top:16px;font-size:14px;color:#6E6E73;flex-wrap:wrap}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .action-card{background:#FFF;border-radius:18px;padding:20px 26px;display:flex;align-items:center;gap:16px;
+               box-shadow:0 8px 28px rgba(0,0,0,.04)}
+  .a-ico{width:44px;height:44px;border-radius:12px;background:#007AFF;color:#FFF;display:grid;place-items:center;font-size:22px;font-weight:700}
+  .a-txt b{display:block;font-size:18px;margin-bottom:3px}
+  .a-txt small{color:#8E8E93;font-size:14px}
+  .a-btn{margin-left:auto;padding:10px 20px;border-radius:99px;background:#007AFF;color:#FFF;font-size:15px;font-weight:600}
+  .a-btn.done{background:#34C759}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="top-row">
+    <h1>iPhone 储存空间</h1>
+    <div class="freed" id="freed">✓ 已释放 80.0 GB</div>
+  </div>
+  <div class="card">
+    <div class="meta">
+      <b>iPhone</b>
+      <span class="usage" id="usage">已使用 <strong id="gb">126.4 GB</strong> / 128 GB</span>
+    </div>
+    <div class="bar">
+      <div class="seg s-photo" id="photoBar" style="width:65%"></div>
+      <div class="seg s-app"></div>
+      <div class="seg s-msg"></div>
+      <div class="seg s-sys"></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#FF3B30"></i>照片与视频 (<b id="pGb">86.0 GB</b>)</span>
+      <span><i style="background:#FF9500"></i>App</span>
+      <span><i style="background:#34C759"></i>微信/信息</span>
+      <span><i style="background:#AEAEB2"></i>iOS 系统</span>
+    </div>
+  </div>
+  <div class="action-card">
+    <div class="a-ico">⇄</div>
+    <div class="a-txt">
+      <b id="actTitle">一键导出照片与视频至手机 U 盘</b>
+      <small id="actSub">保留原图画质，手机与 U 盘双向导入导出</small>
+    </div>
+    <div class="a-btn" id="actBtn">导出到 U 盘</div>
+  </div>
+</div></div>
+<script>
+const CYCLE = 5.2;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const inOutCubic = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const outBack = (p, s = 1.7) => 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2);
+const $ = id => document.getElementById(id);
+
+function render(t) {
+  const shrink = inOutCubic(seg(t, 1.05, 2.65));
+  const reset = inOutCubic(seg(t, 4.55, 5.05));
+  const p = shrink * (1 - reset); // 0=满载, 1=已释放
+
+  const totalGb = lerp(126.4, 46.4, p);
+  const photoGb = lerp(86.0, 6.0, p);
+  const photoW = lerp(65, 5, p);
+
+  $('gb').textContent = `${totalGb.toFixed(1)} GB`;
+  $('pGb').textContent = `${photoGb.toFixed(1)} GB`;
+  $('photoBar').style.width = `${photoW.toFixed(2)}%`;
+  $('usage').classList.toggle('ok', p > 0.6);
+
+  const pBadge = seg(t, 2.6, 2.98);
+  const bVis = pBadge > 0 ? clamp(pBadge) * (1 - reset) : 0;
+  $('freed').style.opacity = bVis;
+  $('freed').style.transform = `scale(${lerp(0.82, 1, outBack(pBadge))})`;
+
+  const btn = $('actBtn');
+  if (t >= 1.05 && t < 2.65) {
+    btn.textContent = `导出中 ${Math.round(shrink * 100)}%`;
+    btn.classList.remove('done');
+  } else if (t >= 2.65 && t < 4.55) {
+    btn.textContent = '已完成 ✓';
+    btn.classList.add('done');
+  } else {
+    btn.textContent = '导出到 U 盘';
+    btn.classList.remove('done');
+  }
+}
+
+const stage = $('stage');
+function fit() { const s = Math.min(innerWidth / 960, innerHeight / 540); stage.style.transform = `translate(-50%,-50%) scale(${s})`; }
+addEventListener('resize', fit); fit();
+const q = new URLSearchParams(location.search);
+let playing = !q.has('t'), t0 = performance.now(), offset = 0;
+addEventListener('message', e => {
+  if (e.data === 'pause' && playing) { playing = false; offset += (performance.now() - t0) / 1000; }
+  if (e.data === 'play' && !playing) { playing = true; t0 = performance.now(); loop(); }
+});
+function loop() { if (!playing) return; render((offset + (performance.now() - t0) / 1000) % CYCLE); requestAnimationFrame(loop); }
+if (q.has('t')) render(+q.get('t') % CYCLE); else loop();
+</script>
+</body>
+</html>
