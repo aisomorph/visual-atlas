@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M-001 数字跳动（白模） · 样片</title>
+<style>
+  html,body{margin:0;height:100%;background:#111;overflow:hidden}
+  #wrap{position:fixed;inset:0;display:grid;place-items:center}
+  #stage{position:relative;width:960px;height:540px;transform-origin:center;overflow:hidden;
+         background:#F3F3F1;color:#1D1D1F;font-family:-apple-system,"PingFang SC",sans-serif}
+  .grid{position:absolute;inset:0;background-image:radial-gradient(#D4D4D0 1px,transparent 1px);background-size:24px 24px}
+  .badge{position:absolute;left:36px;top:30px;font:600 12px/1 ui-monospace,Menlo,monospace;color:#888;
+         border:1px solid #D4D4D0;padding:5px 10px;border-radius:6px;background:#FFF}
+  .box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:540px}
+  .label{font:600 16px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#777;margin-bottom:16px}
+  .num{font:800 132px/1 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.04em;color:#1D1D1F}
+  .unit{font-size:48px;color:#2F6FED;margin-left:6px}
+  .track{height:10px;background:#E2E2DE;border-radius:99px;margin:28px auto 0;width:440px;overflow:hidden}
+  .fill{height:100%;background:#2F6FED;border-radius:99px;width:0%}
+  .timeline{position:absolute;left:36px;right:36px;bottom:26px;height:3px;background:#E2E2DE;border-radius:2px}
+  .tl-dot{height:100%;background:#1D1D1F;border-radius:2px}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="grid"></div>
+  <div class="badge">WHITE-BOX MOTION · M-001</div>
+  <div class="box" id="box">
+    <div class="label">METRIC / COUNT-UP</div>
+    <div class="num" id="numWrap"><span id="val">0</span><span class="unit">%</span></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+  </div>
+  <div class="timeline"><div class="tl-dot" id="tl"></div></div>
+</div></div>
+<script>
+const CYCLE = 3.8;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const outExpo = p => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p));
+const outCubic = p => 1 - Math.pow(1 - p, 3);
+const inOutCubic = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const $ = id => document.getElementById(id);
+
+function render(t) {
+  const pIn = outCubic(seg(t, 0.15, 0.55));
+  const pOut = inOutCubic(seg(t, 3.25, 3.68));
+  const vis = pIn * (1 - pOut);
+  const y = lerp(28, 0, pIn) + lerp(0, -18, pOut);
+  $('box').style.opacity = vis;
+  $('box').style.transform = `translate(-50%, calc(-50% + ${y}px))`;
+
+  const pCount = outExpo(seg(t, 0.35, 1.75));
+  $('val').textContent = Math.round(lerp(0, 94, pCount));
+  $('fill').style.width = `${pCount * 94}%`;
+
+  const pPop = seg(t, 1.75, 2.08);
+  const popScale = pPop > 0 && pPop < 1 ? 1 + Math.sin(pPop * Math.PI) * 0.09 : 1;
+  $('numWrap').style.transform = `scale(${popScale})`;
+  $('tl').style.width = `${(t / CYCLE) * 100}%`;
+}
+
+const stage = $('stage');
+function fit() { const s = Math.min(innerWidth / 960, innerHeight / 540); stage.style.transform = `scale(${s})`; }
+addEventListener('resize', fit); fit();
+const q = new URLSearchParams(location.search);
+let playing = !q.has('t'), t0 = performance.now(), offset = 0;
+addEventListener('message', e => {
+  if (e.data === 'pause' && playing) { playing = false; offset += (performance.now() - t0) / 1000; }
+  if (e.data === 'play' && !playing) { playing = true; t0 = performance.now(); loop(); }
+});
+function loop() { if (!playing) return; render((offset + (performance.now() - t0) / 1000) % CYCLE); requestAnimationFrame(loop); }
+if (q.has('t')) render(+q.get('t') % CYCLE); else loop();
+</script>
+</body>
+</html>

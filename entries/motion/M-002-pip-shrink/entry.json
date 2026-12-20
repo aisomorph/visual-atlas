@@ -1,0 +1,42 @@
+{
+  "id": "M-002",
+  "type": "motion",
+  "name": {
+    "zh": "口播缩成画中画",
+    "en": "Talking-head to Circular PiP"
+  },
+  "category": "录屏与口播",
+  "tags": ["pip", "overlay", "talking-head", "circle", "morph", "white-box", "口播", "画中画", "白模"],
+  "scenes": ["口播切演示", "教程录屏", "产品讲解"],
+  "reuse": "A",
+  "summary": "白模动效：全屏口播画面平滑缩小并裁切为圆形悬浮到左下角，同时主画布顺势让出空间展示演示卡片，结尾再还原。",
+  "ask": "请用 M-002 口播缩成画中画动效：0.65 秒内把口播画面缩成左下角圆形画中画（border-radius 0→50%），右侧主演示区顺势滑入。",
+  "prompt": "White-box motion spec (M-002 Talking-head to Circular PiP): Start with full-frame speaker window (960x540). Over 0.65s (easeInOutCubic), shrink and morph the speaker frame into a 136px circle anchored at bottom-left (x=42, y=364, border-radius 0→50%). With a 0.12s stagger, slide & fade the main content canvas into the right/center stage. Hold for reading, then reverse smoothly back to full frame.",
+  "config": {
+    "duration_s": 4.8,
+    "easing": "inOutCubic（缩放变形） + outCubic（主内容入场）",
+    "rhythm": "0.6s 全屏停顿 → 0.65s 缩成圆角画中画 → 2.2s 主内容演示 → 0.65s 还原全屏",
+    "keyframes": [
+      { "t": 0.6, "what": "口播画面开始缩小、圆角从 0 过渡到 50%，向左下角移动" },
+      { "t": 0.78, "what": "主内容卡从右侧轻微位移动画淡入" },
+      { "t": 3.45, "what": "主内容退场，圆形画中画反向放大回全屏" }
+    ],
+    "spec": [
+      "形变三参数同步插值：width/height（960×540 → 136×136）、left/top（0,0 → 44,362）、border-radius（0px → 68px）",
+      "主内容卡比缩窗晚 0.18s 入场，形成“让位 → 接棒”的因果感",
+      "本条目为白模动作骨架，背景、边框和主内容样式由风格（S-）决定"
+    ]
+  },
+  "demo": "demo.html",
+  "refs": [],
+  "source": {
+    "platform": "示范样卡",
+    "title": "动效白模化示范 · 口播画中画（参考 Overlay 思路）",
+    "url": "",
+    "author": "aisomorph",
+    "captured": "2026-12-20",
+    "license": "个人视觉图鉴示范"
+  },
+  "notes": "口播类知识视频最高频的镜头切换动作，换题即用。",
+  "created": "2026-12-20"
+}

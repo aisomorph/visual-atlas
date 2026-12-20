@@ -1,0 +1,39 @@
+{
+  "id": "L-001",
+  "type": "layout",
+  "name": {
+    "zh": "金句卡",
+    "en": "Editorial Quote Card"
+  },
+  "category": "金句与观点",
+  "tags": ["quote", "editorial", "typography", "card", "金句", "观点", "排版"],
+  "scenes": ["核心结论", "名人名言", "章节收尾", "小红书配图"],
+  "reuse": "A",
+  "summary": "左对齐大引号 + 两行以内核心金句 + 底部细分割线与出处署名，四周留白 12% 以上，信息聚焦不杂乱。",
+  "ask": "请用 L-001 金句卡版式排版这句话：左上大引号、中间左对齐粗体金句（高亮 1 个关键词）、底部细线配作者署名。",
+  "prompt": "Editorial 16:9 quote card layout (L-001): generous 12% outer margins, oversized opening quotation mark top-left, 2-line left-aligned bold statement with 1 highlighted keyword, thin horizontal divider at bottom with author attribution and category tag on opposite ends.",
+  "config": {
+    "canvas": "16:9 (960×540)",
+    "grid": "单栏左对齐安全区（左右各留 112px，上下各留 84px）",
+    "regions": [
+      { "name": "顶部角标", "area": "左上角 1 行小字分类/编号" },
+      { "name": "金句主体", "area": "居中偏左 2–3 行大字（字号 44–52px，行高 1.38）" },
+      { "name": "底部署名栏", "area": "1px 细分割线下方，左作者/出处、右章节号" }
+    ],
+    "typography": "金句正文不超过 32 个汉字；仅对 1 处核心词做底色/主色高亮",
+    "spacing": "外边距 12%，模块间距 32px",
+    "notes": "换上任何风格（S-）的配色与字体即可直接出片。"
+  },
+  "demo": "demo.html",
+  "refs": [],
+  "source": {
+    "platform": "示范样卡",
+    "title": "视觉图鉴初始示范 · 金句排版",
+    "url": "",
+    "author": "aisomorph",
+    "captured": "2026-12-20",
+    "license": "个人视觉图鉴示范"
+  },
+  "notes": "适合作为知识短片的“金句停顿帧”或图文封面。",
+  "created": "2026-12-20"
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M-002 口播缩成画中画（白模） · 样片</title>
+<style>
+  html,body{margin:0;height:100%;background:#111;overflow:hidden}
+  #wrap{position:fixed;inset:0;display:grid;place-items:center}
+  #stage{position:relative;width:960px;height:540px;transform-origin:center;overflow:hidden;
+         background:#ECECE8;color:#1D1D1F;font-family:-apple-system,"PingFang SC",sans-serif}
+  .grid{position:absolute;inset:0;background-image:radial-gradient(#D0D0CA 1px,transparent 1px);background-size:24px 24px}
+  .content{position:absolute;left:216px;right:56px;top:64px;bottom:64px;background:#FFF;border:1.5px solid #D6D6D0;
+           border-radius:20px;padding:34px 38px;box-shadow:0 12px 32px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:18px}
+  .bar{height:18px;border-radius:9px;background:#E6E6E2}
+  .bar.short{width:38%;background:#2F6FED;opacity:.85}
+  .bar.mid{width:72%}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;margin-top:8px}
+  .mini{border-radius:14px;background:#F5F5F2;border:1px solid #E2E2DC}
+  .cam{position:absolute;background:#26282E;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.22);
+       border:3px solid #FFF;display:grid;place-items:center}
+  .avatar{width:46%;aspect-ratio:1;border-radius:50%;background:#4B505C;position:relative;margin-top:12%}
+  .avatar::before{content:"";position:absolute;left:50%;top:-34%;width:52%;height:52%;transform:translateX(-50%);
+                  border-radius:50%;background:#6C7280}
+  .tag{position:absolute;left:18px;top:16px;font:600 12px/1 ui-monospace,Menlo,monospace;color:#E2E8F0;
+       background:rgba(0,0,0,.35);padding:5px 9px;border-radius:6px}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="grid"></div>
+  <div class="content" id="content">
+    <div class="bar short"></div>
+    <div class="bar mid"></div>
+    <div class="cards"><div class="mini"></div><div class="mini"></div></div>
+  </div>
+  <div class="cam" id="cam">
+    <div class="tag" id="tag">SPEAKER CAM</div>
+    <div class="avatar"></div>
+  </div>
+</div></div>
+<script>
+const CYCLE = 4.8;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const inOutCubic = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const outCubic = p => 1 - Math.pow(1 - p, 3);
+const $ = id => document.getElementById(id);
+
+function render(t) {
+  const shrink = inOutCubic(seg(t, 0.55, 1.2));
+  const restore = inOutCubic(seg(t, 3.6, 4.25));
+  const m = shrink * (1 - restore); // 0=全屏, 1=左下角圆窗
+
+  const w = lerp(960, 144, m);
+  const h = lerp(540, 144, m);
+  const x = lerp(0, 44, m);
+  const y = lerp(0, 352, m);
+  const r = lerp(0, 72, m);
+
+  const cam = $('cam');
+  cam.style.left = `${x}px`;
+  cam.style.top = `${y}px`;
+  cam.style.width = `${w}px`;
+  cam.style.height = `${h}px`;
+  cam.style.borderRadius = `${r}px`;
+  cam.style.borderWidth = `${lerp(0, 4, m)}px`;
+  $('tag').style.opacity = clamp(1 - m * 2.5);
+
+  const cIn = outCubic(seg(t, 0.78, 1.35));
+  const cOut = inOutCubic(seg(t, 3.3, 3.72));
+  const cv = cIn * (1 - cOut);
+  $('content').style.opacity = cv;
+  $('content').style.transform = `translateX(${lerp(42, 0, cIn) + lerp(0, 24, cOut)}px)`;
+}
+
+const stage = $('stage');
+function fit() { const s = Math.min(innerWidth / 960, innerHeight / 540); stage.style.transform = `scale(${s})`; }
+addEventListener('resize', fit); fit();
+const q = new URLSearchParams(location.search);
+let playing = !q.has('t'), t0 = performance.now(), offset = 0;
+addEventListener('message', e => {
+  if (e.data === 'pause' && playing) { playing = false; offset += (performance.now() - t0) / 1000; }
+  if (e.data === 'play' && !playing) { playing = true; t0 = performance.now(); loop(); }
+});
+function loop() { if (!playing) return; render((offset + (performance.now() - t0) / 1000) % CYCLE); requestAnimationFrame(loop); }
+if (q.has('t')) render(+q.get('t') % CYCLE); else loop();
+</script>
+</body>
+</html>

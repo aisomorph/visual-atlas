@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S-001 水墨写意 · 样片</title>
+<style>
+  html,body{margin:0;height:100%;background:#111;overflow:hidden}
+  #wrap{position:fixed;inset:0;display:grid;place-items:center}
+  #stage{position:relative;width:960px;height:540px;transform-origin:center;overflow:hidden;
+         background:#F4EFE6;font-family:"Songti SC","STSong","Noto Serif SC",Georgia,serif}
+  canvas{position:absolute;inset:0;width:960px;height:540px}
+  .kicker{position:absolute;left:110px;top:158px;font-family:-apple-system,"PingFang SC",sans-serif;
+          font-size:15px;letter-spacing:.35em;color:#8A857C}
+  .title{position:absolute;left:110px;top:198px;font-size:74px;font-weight:700;letter-spacing:.18em;color:#1F1E1C;line-height:1.15}
+  .rule{position:absolute;left:110px;top:308px;height:1.5px;background:#1F1E1C;opacity:.55;transform-origin:left}
+  .sub{position:absolute;left:110px;top:330px;font-size:21px;letter-spacing:.14em;color:#55514B}
+  .seal{position:absolute;right:124px;top:174px;width:54px;height:54px;border:2.5px solid #B83B2A;border-radius:4px;
+        color:#B83B2A;display:grid;place-items:center;font-size:20px;font-weight:700;line-height:1.05;
+        letter-spacing:.08em;background:rgba(184,59,42,.05)}
+  .vert{position:absolute;right:138px;top:248px;writing-mode:vertical-rl;font-size:15px;letter-spacing:.35em;color:#8A857C}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <canvas id="bg" width="960" height="540"></canvas>
+  <div class="kicker" id="kicker">CHAPTER 01 · INK WASH</div>
+  <div class="title" id="title">大道至简</div>
+  <div class="rule" id="rule"></div>
+  <div class="sub" id="sub">宣纸留白 · 浓淡墨韵 · 朱印点睛</div>
+  <div class="seal" id="seal">水墨<br>写意</div>
+  <div class="vert" id="vert">留白即是呼吸</div>
+</div></div>
+<script>
+const CYCLE = 5.0;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const ease = {
+  outCubic: p => 1 - Math.pow(1 - p, 3),
+  inOutCubic: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+};
+const $ = id => document.getElementById(id);
+
+// 预生成宣纸噪点纹理（固定种子，纯函数）
+const bg = $('bg'), ctx = bg.getContext('2d');
+const grain = document.createElement('canvas');
+grain.width = 240; grain.height = 135;
+const gc = grain.getContext('2d');
+let seed = 42;
+const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+for (let i = 0; i < 3200; i++) {
+  gc.fillStyle = rand() > .5 ? 'rgba(60,50,35,0.035)' : 'rgba(255,252,245,0.06)';
+  gc.fillRect(rand() * 240, rand() * 135, rand() * 3 + 0.6, 0.8);
+}
+
+function inkBlob(x, y, r, alpha) {
+  const g = ctx.createRadialGradient(x, y, r * 0.08, x, y, r);
+  g.addColorStop(0, `rgba(31,30,28,${alpha})`);
+  g.addColorStop(0.55, `rgba(55,52,48,${alpha * 0.45})`);
+  g.addColorStop(1, 'rgba(244,239,230,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+}
+
+function render(t) {
+  const pIn = ease.outCubic(seg(t, 0.15, 1.3));
+  const pOut = ease.inOutCubic(seg(t, 4.1, 4.85));
+  const vis = 1 - pOut;
+  const drift = Math.sin((t / CYCLE) * Math.PI * 2) * 10;
+
+  ctx.clearRect(0, 0, 960, 540);
+  ctx.fillStyle = '#F4EFE6';
+  ctx.fillRect(0, 0, 960, 540);
+
+  // 远山与晕染墨迹
+  inkBlob(740 + drift, 420, lerp(80, 260, pIn), 0.16 * vis);
+  inkBlob(610 - drift * 0.6, 470, lerp(60, 220, pIn), 0.11 * vis);
+  inkBlob(170 + drift * 0.4, 95, lerp(40, 140, pIn), 0.08 * vis);
+
+  // 一笔横扫淡墨
+  ctx.save();
+  ctx.globalAlpha = 0.1 * vis;
+  ctx.strokeStyle = '#1F1E1C';
+  ctx.lineWidth = 34;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(80, 445);
+  ctx.quadraticCurveTo(460, 405 + drift * 0.5, lerp(80, 880, pIn), 435);
+  ctx.stroke();
+  ctx.restore();
+
+  // 叠加纸纹
+  ctx.drawImage(grain, 0, 0, 960, 540);
+
+  // 文字与印章
+  const pTitle = ease.outCubic(seg(t, 0.3, 1.15));
+  const pLine = ease.outCubic(seg(t, 0.65, 1.45));
+  const pSeal = ease.outCubic(seg(t, 0.95, 1.4));
+
+  $('kicker').style.opacity = ease.outCubic(seg(t, 0.2, 0.85)) * vis;
+  $('title').style.opacity = pTitle * vis;
+  $('title').style.transform = `translateY(${lerp(18, 0, pTitle)}px)`;
+  $('rule').style.width = `${lerp(0, 420, pLine)}px`;
+  $('rule').style.opacity = 0.55 * vis;
+  $('sub').style.opacity = ease.outCubic(seg(t, 0.8, 1.5)) * vis;
+  $('seal').style.opacity = pSeal * vis;
+  $('seal').style.transform = `scale(${lerp(1.25, 1, pSeal)}) rotate(${lerp(-6, -2, pSeal)}deg)`;
+  $('vert').style.opacity = ease.outCubic(seg(t, 1.1, 1.7)) * vis;
+}
+
+const stage = $('stage');
+function fit() { const s = Math.min(innerWidth / 960, innerHeight / 540); stage.style.transform = `scale(${s})`; }
+addEventListener('resize', fit); fit();
+const q = new URLSearchParams(location.search);
+let playing = !q.has('t'), t0 = performance.now(), offset = 0;
+addEventListener('message', e => {
+  if (e.data === 'pause' && playing) { playing = false; offset += (performance.now() - t0) / 1000; }
+  if (e.data === 'play' && !playing) { playing = true; t0 = performance.now(); loop(); }
+});
+function loop() { if (!playing) return; render((offset + (performance.now() - t0) / 1000) % CYCLE); requestAnimationFrame(loop); }
+if (q.has('t')) render(+q.get('t') % CYCLE); else loop();
+</script>
+</body>
+</html>

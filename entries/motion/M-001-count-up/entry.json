@@ -1,0 +1,44 @@
+{
+  "id": "M-001",
+  "type": "motion",
+  "name": {
+    "zh": "数字跳动",
+    "en": "Count-up + Emphasis"
+  },
+  "category": "数据与计数",
+  "tags": ["count-up", "number", "data", "overshoot", "white-box", "数字", "计数", "白模"],
+  "scenes": ["讲数据", "对比结论", "成就展示"],
+  "reuse": "A",
+  "summary": "白模动效：核心数字从 0 快起慢落滚动至目标值，定格瞬间伴随轻微放大回弹与下方进度条同步拉满。",
+  "ask": "请用 M-001 数字跳动动效展示核心数据：1.4 秒内从 0 滚到目标值（outExpo 缓动），到位时放大到 1.08 倍再回弹到 1.0。",
+  "prompt": "White-box motion spec (M-001 Count-up): Animate a KPI number from 0 to target over 1.4s using easeOutExpo (fast start, crisp deceleration) with tabular-nums to prevent jitter. Simultaneously fill an underline progress bar. At t=1.4s, trigger a subtle emphasis pop (scale 1.0 → 1.08 → 1.0 over 0.28s, outBack). Ignore colors/fonts from demo; inherit from active style.",
+  "config": {
+    "duration_s": 3.8,
+    "easing": "outExpo（计数） + outBack（定格回弹）",
+    "rhythm": "0.25s 入场 → 1.4s 计数滚动 → 0.28s 放大强调 → 1.2s 停顿可读 → 0.45s 退场",
+    "keyframes": [
+      { "t": 0.25, "what": "数字块上浮 24px 淡入" },
+      { "t": 0.4, "what": "数字从 0 开始按 outExpo 跳动，进度条同步增长" },
+      { "t": 1.8, "what": "到达目标值，触发 scale 1→1.08→1 强调回弹" },
+      { "t": 3.25, "what": "整体轻微上移淡出" }
+    ],
+    "spec": [
+      "必须使用 font-variant-numeric: tabular-nums 防止数字跳动时左右抖动",
+      "计数曲线：1 - 2^(-10p)，前 40% 时间跑完 90% 数值，末尾留出清晰减速感",
+      "定格强调：在计数结束点叠一次 0.28s 的 scale 脉冲（峰值 1.08）",
+      "本条目为白模动作骨架，颜色和字体完全由搭配的风格（S-）决定"
+    ]
+  },
+  "demo": "demo.html",
+  "refs": [],
+  "source": {
+    "platform": "示范样卡",
+    "title": "动效白模化示范 · 数据计数",
+    "url": "",
+    "author": "aisomorph",
+    "captured": "2026-12-20",
+    "license": "个人视觉图鉴示范"
+  },
+  "notes": "动效白模：剥离皮肤，只保留位置、时长、缓动和节奏。",
+  "created": "2026-12-20"
+}

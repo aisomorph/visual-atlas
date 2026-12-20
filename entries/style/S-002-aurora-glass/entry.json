@@ -1,0 +1,47 @@
+{
+  "id": "S-002",
+  "type": "style",
+  "name": {
+    "zh": "暗场科技",
+    "en": "Aurora Glass"
+  },
+  "category": "科技未来",
+  "tags": ["dark", "glassmorphism", "aurora", "tech", "ai", "neon", "暗场", "毛玻璃", "极光"],
+  "scenes": ["AI科普", "产品发布", "数据展示", "硬核原理"],
+  "reuse": "A",
+  "summary": "深曜石暗底搭配缓慢流动的青紫极光柔光与半透明磨砂玻璃卡片，信息对比度高，适合 AI、算法与前沿科技题材。",
+  "ask": "请用 S-002 暗场科技风格来包装这段原理讲解：深色背景、极光柔光、磨砂玻璃信息卡，关键数字用青色高亮。",
+  "prompt": "Dark obsidian tech motion graphics (#0B0E17) with subtle flowing cyan (#38BDF8) and indigo (#818CF8) aurora glow, frosted glassmorphic cards with 1px translucent borders, crisp sans-serif + monospace data accents, sleek Apple-keynote meets AI-explainer aesthetic.",
+  "config": {
+    "palette": [
+      { "role": "暗场底色", "hex": "#0B0E17" },
+      { "role": "玻璃卡片", "hex": "#161C2C" },
+      { "role": "主文字", "hex": "#F1F5F9" },
+      { "role": "极光青", "hex": "#38BDF8" },
+      { "role": "极光紫", "hex": "#818CF8" }
+    ],
+    "fonts": {
+      "title": "SF Pro Display, PingFang SC, Inter, sans-serif",
+      "body": "SF Mono, Menlo, monospace",
+      "notes": "数字、标签、代码感小字用等宽字体，大标题用粗黑无衬线"
+    },
+    "texture": "细网格坐标底纹 + 1px 半透明高光描边 + 毛玻璃模糊",
+    "lighting": "背景大面积柔光极光，卡片顶部 1px 微亮边缘高光",
+    "shapes": "大圆角卡片（18px）、胶囊标签、细进度条",
+    "background": "深蓝黑底色 + 缓慢漂移的双色极光光团",
+    "do": ["正文用浅灰白而非纯白，降低刺眼感", "高亮色仅用于关键数字与状态点"],
+    "dont": ["不要超过 2 种霓虹色", "不要做过重的赛博朋克故障杂讯"]
+  },
+  "demo": "demo.html",
+  "refs": [],
+  "source": {
+    "platform": "示范样卡",
+    "title": "视觉图鉴初始示范 · 科技未来",
+    "url": "",
+    "author": "aisomorph",
+    "captured": "2026-12-20",
+    "license": "个人视觉图鉴示范"
+  },
+  "notes": "适合 Vibe 知识大赏里的算法、物理、AI 科普赛道，换题即用。",
+  "created": "2026-12-20"
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L-002 三步骤流程 · 样片</title>
+<style>
+  html,body{margin:0;height:100%;background:#111;overflow:hidden}
+  #wrap{position:fixed;inset:0;display:grid;place-items:center}
+  #stage{position:relative;width:960px;height:540px;transform-origin:center;overflow:hidden;
+         background:#F6F6F4;color:#1D1D1F;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;
+         padding:56px 64px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}
+  .head{text-align:center}
+  .head small{display:block;font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#7A7A7F;margin-bottom:10px}
+  .head h1{margin:0;font-size:36px;letter-spacing:-.01em}
+  .row{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;align-items:center;gap:6px;margin-top:24px;flex:1}
+  .step{height:276px;background:#FFF;border:1.5px solid #E5E4DF;border-radius:18px;padding:26px 24px;
+        display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.04)}
+  .step.active{border-color:#2F6FED;box-shadow:0 12px 28px rgba(47,111,237,.14)}
+  .num{font:700 42px/1 ui-monospace,Menlo,monospace;color:#D4D4CE}
+  .step.active .num{color:#2F6FED}
+  .step h2{margin:0 0 8px;font-size:22px}
+  .step p{margin:0;font-size:14px;color:#6E6E73;line-height:1.55}
+  .arrow{text-align:center;font-size:20px;color:#BDBDB6}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="head" id="head">
+    <small>WORKFLOW · L-002</small>
+    <h1>视觉素材库三步闭环</h1>
+  </div>
+  <div class="row">
+    <div class="step" id="s1">
+      <div class="num">01</div>
+      <div><h2>复刻入库</h2><p>看到喜欢的视频或图文，丢给 AI 拆解并复刻为可运行样片。</p></div>
+    </div>
+    <div class="arrow" id="a1">→</div>
+    <div class="step" id="s2">
+      <div class="num">02</div>
+      <div><h2>分离沉淀</h2><p>风格只管外观，动效只管白模动作，版式只管画面布局。</p></div>
+    </div>
+    <div class="arrow" id="a2">→</div>
+    <div class="step" id="s3">
+      <div class="num">03</div>
+      <div><h2>按号调用</h2><p>做视频时直接报编号组合，AI 读取图鉴代码一次出片。</p></div>
+    </div>
+  </div>
+</div></div>
+<script>
+const CYCLE = 4.8;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const outCubic = p => 1 - Math.pow(1 - p, 3);
+const inOutCubic = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const $ = id => document.getElementById(id);
+
+function render(t) {
+  const vis = 1 - inOutCubic(seg(t, 4.05, 4.65));
+  $('head').style.opacity = outCubic(seg(t, 0.05, 0.5)) * vis;
+
+  const starts = [0.25, 0.6, 0.95];
+  starts.forEach((st, i) => {
+    const el = $('s' + (i + 1));
+    const p = outCubic(seg(t, st, st + 0.5));
+    el.style.opacity = p * vis;
+    el.style.transform = `translateY(${lerp(28, 0, p)}px)`;
+    const activeStart = 1.55 + i * 0.78;
+    el.classList.toggle('active', t >= activeStart && t < activeStart + 0.75);
+  });
+  $('a1').style.opacity = outCubic(seg(t, 0.55, 0.9)) * vis;
+  $('a2').style.opacity = outCubic(seg(t, 0.9, 1.25)) * vis;
+}
+
+const stage = $('stage');
+function fit() { const s = Math.min(innerWidth / 960, innerHeight / 540); stage.style.transform = `scale(${s})`; }
+addEventListener('resize', fit); fit();
+const q = new URLSearchParams(location.search);
+let playing = !q.has('t'), t0 = performance.now(), offset = 0;
+addEventListener('message', e => {
+  if (e.data === 'pause' && playing) { playing = false; offset += (performance.now() - t0) / 1000; }
+  if (e.data === 'play' && !playing) { playing = true; t0 = performance.now(); loop(); }
+});
+function loop() { if (!playing) return; render((offset + (performance.now() - t0) / 1000) % CYCLE); requestAnimationFrame(loop); }
+if (q.has('t')) render(+q.get('t') % CYCLE); else loop();
+</script>
+</body>
+</html>

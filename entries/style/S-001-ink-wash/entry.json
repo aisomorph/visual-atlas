@@ -1,0 +1,46 @@
+{
+  "id": "S-001",
+  "type": "style",
+  "name": {
+    "zh": "水墨写意",
+    "en": "Ink Wash"
+  },
+  "category": "东方传统",
+  "tags": ["ink", "chinese", "minimal", "rice-paper", "calligraphy", "seal", "水墨", "宣纸", "国风"],
+  "scenes": ["片头开场", "历史人文", "哲学金句", "章节转场"],
+  "reuse": "A",
+  "summary": "宣纸米白底色搭配浓淡晕染墨迹、朱红印章与留白排版，克制雅致，适合人文、历史与哲学类知识短片。",
+  "ask": "请用 S-001 水墨写意风格包装这段历史背景：宣纸底、炭黑衬线大字、右上角朱红小印章，留白要足。",
+  "prompt": "Minimalist Chinese ink wash (sumi-e) motion graphics aesthetic on warm rice paper (#F4EFE6), organic ink bleed gradients in charcoal (#1F1E1C) and mist gray (#8A857C), single vermilion red seal stamp accent (#B83B2A), generous negative space, serif typography, calm poetic atmosphere, no clutter.",
+  "config": {
+    "palette": [
+      { "role": "宣纸底色", "hex": "#F4EFE6" },
+      { "role": "浓墨主字", "hex": "#1F1E1C" },
+      { "role": "淡墨辅色", "hex": "#8A857C" },
+      { "role": "朱砂印章", "hex": "#B83B2A" }
+    ],
+    "fonts": {
+      "title": "Songti SC, Noto Serif SC, STSong, serif",
+      "body": "PingFang SC, Hiragino Sans GB, sans-serif",
+      "notes": "大标题用宋体/明体，字距拉宽（0.15em–0.25em），副文克制小号"
+    },
+    "texture": "细微宣纸纤维颗粒 + 边缘柔化墨晕",
+    "lighting": "平光漫反射，无高光与霓虹",
+    "shapes": "细墨线、晕染圆斑、竖排印章方框",
+    "background": "暖米白宣纸底，画面留白率保持在 55% 以上",
+    "do": ["大量留白", "用浓淡墨色拉开层次", "全屏仅 1 处朱红印章点睛"],
+    "dont": ["不要使用高饱和彩色", "不要加硬投影或科技感发光", "不要把版面塞满"]
+  },
+  "demo": "demo.html",
+  "refs": [],
+  "source": {
+    "platform": "示范样卡",
+    "title": "视觉图鉴初始示范 · 东方传统",
+    "url": "",
+    "author": "aisomorph",
+    "captured": "2026-12-20",
+    "license": "个人视觉图鉴示范"
+  },
+  "notes": "换题即用，只需替换大标题、副标题和印章里的两个字。",
+  "created": "2026-12-20"
+}

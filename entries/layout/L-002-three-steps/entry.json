@@ -1,0 +1,38 @@
+{
+  "id": "L-002",
+  "type": "layout",
+  "name": {
+    "zh": "三步骤流程",
+    "en": "3-Step Horizontal Flow"
+  },
+  "category": "流程与步骤",
+  "tags": ["steps", "process", "3-column", "cards", "flow", "步骤", "流程", "三栏"],
+  "scenes": ["方法论拆解", "教程步骤", "目录总览"],
+  "reuse": "A",
+  "summary": "顶部总标题 + 下方三栏等宽编号卡片，卡片按 01 → 02 → 03 顺序错峰点亮并用箭头串联，一目了然。",
+  "ask": "请用 L-002 三步骤流程版式展示这 3 个阶段：顶部大标题，下面三张等宽圆角卡片，按 01→02→03 依次出现。",
+  "prompt": "Clean 16:9 3-step horizontal workflow layout (L-002): centered header with kicker + title, below it 3 equal-width rounded cards numbered 01, 02, 03 connected by subtle arrows, staggered sequential reveal left-to-right.",
+  "config": {
+    "canvas": "16:9 (960×540)",
+    "grid": "顶部标题区（140px） + 3 等宽卡片列（每列 260px，间距 24px）",
+    "regions": [
+      { "name": "顶部标题区", "area": "小标签 + 1 行主标题" },
+      { "name": "三栏步骤卡", "area": "01 / 02 / 03 大号编号 + 步骤名 + 2 行简述" }
+    ],
+    "typography": "编号用等宽大号浅色，步骤名粗体 22px，正文 14px 不超过两行",
+    "spacing": "左右安全边距 66px，卡片内边距 24px",
+    "notes": "适合任何「三步法」「三层结构」讲解段落。"
+  },
+  "demo": "demo.html",
+  "refs": [],
+  "source": {
+    "platform": "示范样卡",
+    "title": "视觉图鉴初始示范 · 三步骤流程",
+    "url": "",
+    "author": "aisomorph",
+    "captured": "2026-12-20",
+    "license": "个人视觉图鉴示范"
+  },
+  "notes": "可自由搭配暗场或浅色风格皮肤。",
+  "created": "2026-12-20"
+}

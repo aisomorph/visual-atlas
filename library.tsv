@@ -1,0 +1,271 @@
+# 编号	库	中文名	英文名	分类	复用	标签	一句话
+L-001	layout	金句卡	Editorial Quote Card	金句与观点	A	quote,editorial,typography,card,金句,观点,排版	左对齐大引号 + 两行以内核心金句 + 底部细分割线与出处署名，四周留白 12% 以上，信息聚焦不杂乱。
+L-002	layout	三步骤流程	3-Step Horizontal Flow	流程与步骤	A	steps,process,3-column,cards,flow,步骤,流程,三栏	顶部总标题 + 下方三栏等宽编号卡片，卡片按 01 → 02 → 03 顺序错峰点亮并用箭头串联，一目了然。
+M-001	motion	数字跳动	Count-up + Emphasis	数据与计数	A	count-up,number,data,overshoot,white-box,数字,计数,白模	白模动效：核心数字从 0 快起慢落滚动至目标值，定格瞬间伴随轻微放大回弹与下方进度条同步拉满。
+M-002	motion	口播缩成画中画	Talking-head to Circular PiP	录屏与口播	A	pip,overlay,talking-head,circle,morph,white-box,口播,画中画,白模	白模动效：全屏口播画面平滑缩小并裁切为圆形悬浮到左下角，同时主画布顺势让出空间展示演示卡片，结尾再还原。
+S-001	style	水墨写意	Ink Wash	东方传统	A	ink,chinese,minimal,rice-paper,calligraphy,seal,水墨,宣纸,国风	宣纸米白底色搭配浓淡晕染墨迹、朱红印章与留白排版，克制雅致，适合人文、历史与哲学类知识短片。
+S-002	style	暗场科技	Aurora Glass	科技未来	A	dark,glassmorphism,aurora,tech,ai,neon,暗场,毛玻璃,极光	深曜石暗底搭配缓慢流动的青紫极光柔光与半透明磨砂玻璃卡片，信息对比度高，适合 AI、算法与前沿科技题材。
+MP-001	motion	弹性入场	Pop-in	动态图形 · 入场与文字	A	pop,pop-in,spring,bounce,scale,icon,badge,entrance	元素弹跳着出现
+MP-002	motion	交错动画	Stagger	动态图形 · 入场与文字	A	stagger,sequence,delay,cascade,bar-chart,list,entrance	多个元素错开时间依次出现
+MP-003	motion	放射爆发	Burst	动态图形 · 入场与文字	A	burst,explosion,radial,like,heart,celebrate,accent,sparkle	元素出现时向外迸出线条和圆点
+MP-004	motion	线条描绘	Line draw	动态图形 · 入场与文字	A	line-draw,trim-path,stroke,draw-on,chart,path,write-on	线条像被画出来一样逐渐延伸
+MP-005	motion	遮罩显现	Mask reveal	动态图形 · 入场与文字	A	mask,reveal,clip,wipe,title,text,slide-up,headline	文字从不可见的边界后移出
+MP-006	motion	打字机效果	Typewriter	动态图形 · 入场与文字	A	typewriter,typing,text,cursor,input,prompt,chat,type-on	文字像打字一样逐字出现
+MP-007	motion	数字递增	Count-up	动态图形 · 入场与文字	A	count-up,counter,number,odometer,stats,kpi,progress	数字快速增长到目标值
+MP-008	motion	动态排版	Kinetic typography	动态图形 · 入场与文字	A	kinetic-typography,text,typography,lyric,word,bounce,spin,slam	文字随含义和节奏移动、缩放与旋转
+MP-009	motion	缓动	Easing	动态图形 · 运动细节	A	easing,ease-in-out,cubic-bezier,linear,timing,curve,acceleration	动作通过加减速变化而非匀速移动
+MP-010	motion	过冲回弹	Overshoot	动态图形 · 运动细节	A	overshoot,spring,bounce,settle,elastic,gauge,meter,needle	越过目标后回到目标位置并停稳
+MP-011	motion	挤压与拉伸	Squash & stretch	动态图形 · 运动细节	A	squash,stretch,squash-and-stretch,bounce,character,ball,animation-principle	通过压扁和拉长表现弹性
+MP-012	motion	形状变形	Shape morph	动态图形 · 运动细节	A	morph,morphing,shape,path,interpolate,transform,icon	一种形状平滑变成另一种
+MP-013	motion	液态动效	Liquid motion	动态图形 · 运动细节	A	liquid,blob,goo,gooey,metaball,fluid,organic,drip	形状像液体一样流动和融合
+MP-014	motion	运动拖尾	Motion trail	动态图形 · 运动细节	A	trail,motion-trail,echo,afterimage,ghost,path,speed	运动物体身后留下逐渐淡去的轨迹
+MP-015	motion	粒子效果	Particles	动态图形 · 运动细节	A	particles,confetti,emitter,fountain,gravity,celebration,sparks	大量小碎片喷出并散开
+MP-016	motion	视差	Parallax	动态图形 · 运动细节	A	parallax,depth,layers,pan,2.5d,background,landscape	远近图层以不同速度移动形成纵深
+MP-017	motion	遮罩转场	Mask transition	动态图形 · 转场与强调	A	mask,transition,iris,wipe,shape-wipe,reveal,scene-change	扩大的形状内部显现下一场景
+MP-018	motion	图形转场	Shape transition	动态图形 · 转场与强调	A	shape-transition,transition,wipe,bands,stripes,cover,scene-change	图形覆盖画面后揭示下一场景
+MP-019	motion	液态转场	Liquid transition	动态图形 · 转场与强调	A	liquid,transition,drip,paint,goo,fluid,wipe,scene-change	液体流入画面并替换场景
+MP-020	motion	穿越缩放	Zoom through	动态图形 · 转场与强调	A	zoom,zoom-through,transition,push-in,scale,tunnel,scene-change	放大并穿过物体进入下一场景
+MP-021	motion	翻转	Flip	动态图形 · 转场与强调	A	flip,card,3d,rotate,turn,reveal,question-answer	像卡片翻面一样展示另一侧
+MP-022	motion	扫光	Light sweep	动态图形 · 转场与强调	A	light-sweep,shine,sheen,glint,highlight,logo,badge,premium	光带扫过物体表面
+MP-023	motion	故障效果	Glitch	动态图形 · 转场与强调	A	glitch,rgb-split,chromatic-aberration,distortion,digital,error,slice	画面像发生故障一样错位和分色
+MP-024	motion	冲击震动	Impact shake	动态图形 · 转场与强调	A	shake,impact,camera-shake,slam,drop,thud,headline,emphasis	物体落下时带动整个画面震动
+MP-025	motion	水平摇镜头	Pan	镜头运动与转场 · 镜头运动	A	pan,panning,yaw,rotate,horizontal,camera move,reveal	机位固定，向左或右转动镜头
+MP-026	motion	垂直摇镜头	Tilt	镜头运动与转场 · 镜头运动	A	tilt,tilt up,pitch,vertical,look up,camera move	机位固定，向上或下转动镜头
+MP-027	motion	推镜头	Dolly in	镜头运动与转场 · 镜头运动	A	dolly,dolly in,push in,track in,move forward,parallax,camera move	相机整体向主体靠近
+MP-028	motion	变焦推近	Zoom in	镜头运动与转场 · 镜头运动	A	zoom,zoom in,focal length,lens,magnify,telephoto,camera move	相机不动，通过镜头变焦放大
+MP-029	motion	跟拍	Tracking shot	镜头运动与转场 · 镜头运动	A	tracking,tracking shot,follow,truck,lateral,sideways,parallax,walk	相机随主体一起移动
+MP-030	motion	环绕镜头	Orbit (Arc shot)	镜头运动与转场 · 镜头运动	A	orbit,arc shot,circle,360,rotate around,revolve,camera move	相机绕主体移动
+MP-031	motion	升镜头	Crane up	镜头运动与转场 · 镜头运动	A	crane,crane up,jib,boom up,rise,high angle,camera move	相机整体向上升起
+MP-032	motion	滑动变焦	Dolly zoom (Vertigo)	镜头运动与转场 · 镜头运动	A	dolly zoom,vertigo,zolly,push pull,background stretch,unease,camera move	主体大小不变，背景发生透视变化
+MP-033	motion	焦点转移	Rack focus	镜头运动与转场 · 拍摄方式与时间效果	A	rack focus,focus pull,pull focus,depth of field,blur,bokeh,foreground	在近处与远处之间切换对焦
+MP-034	motion	手持镜头	Handheld	镜头运动与转场 · 拍摄方式与时间效果	A	handheld,camera shake,shaky,documentary,wobble,noise,realism	像手持相机一样轻微晃动
+MP-035	motion	FPV 穿越机镜头	FPV drone shot	镜头运动与转场 · 拍摄方式与时间效果	A	fpv,drone,fly through,first person,banking,speed,aerial	以第一人称快速穿越场景
+MP-036	motion	荷兰角	Dutch angle	镜头运动与转场 · 拍摄方式与时间效果	A	dutch angle,dutch tilt,canted angle,oblique,roll,tension,tilted horizon	倾斜相机，使地平线呈对角线
+MP-037	motion	慢动作	Slow motion	镜头运动与转场 · 拍摄方式与时间效果	A	slow motion,slow-mo,slomo,high frame rate,120fps,time stretch,jump	放慢动作的播放速度
+MP-038	motion	速度渐变	Speed ramp	镜头运动与转场 · 拍摄方式与时间效果	A	speed ramp,time remap,ramping,fast to slow,variable speed,velocity	在同一镜头中改变播放速度
+MP-039	motion	延时摄影	Time-lapse	镜头运动与转场 · 拍摄方式与时间效果	A	time-lapse,timelapse,fast forward,time compression,sun,clouds,day to night	把数小时压缩成几秒
+MP-040	motion	定格	Freeze frame	镜头运动与转场 · 拍摄方式与时间效果	A	freeze frame,still frame,pause,hold,stop motion,highlight	让动作暂停片刻
+MP-041	motion	跳切	Jump cut	镜头运动与转场 · 转场	A	jump cut,cut,time skip,same framing,vlog,ellipsis,edit	构图不变，跳过一段时间
+MP-042	motion	匹配剪辑	Match cut	镜头运动与转场 · 转场	A	match cut,graphic match,shape match,cut,transition,edit	利用相似形状或动作衔接镜头
+MP-043	motion	甩镜头转场	Whip pan	镜头运动与转场 · 转场	A	whip pan,swish pan,motion blur,fast pan,transition,energy	快速横摇形成模糊并切入下一镜头
+MP-044	motion	交叉溶解	Cross dissolve	镜头运动与转场 · 转场	A	cross dissolve,dissolve,crossfade,fade,opacity,blend,transition	两个镜头逐渐叠化切换
+MP-045	motion	划像转场	Wipe	镜头运动与转场 · 转场	A	wipe,linear wipe,reveal,clip,edge,left to right,transition	移动的边界逐步替换画面
+MP-046	motion	突切	Smash cut	镜头运动与转场 · 转场	A	smash cut,hard cut,abrupt,contrast,quiet to loud,comedy,transition	突然切到反差强烈的场景
+MP-047	motion	J 型剪辑	J-cut	镜头运动与转场 · 转场	A	j-cut,j cut,split edit,audio lead,sound first,audio transition,edit	下一场景的声音先于画面进入
+MP-048	motion	L 型剪辑	L-cut	镜头运动与转场 · 转场	A	l-cut,l cut,split edit,audio lag,sound carries over,audio transition,edit	前一场景的声音延续到下一画面
+MP-049	motion	模态对话框	Modal dialog	UI 组件 · 浮层与展开	A	modal,modal-dialog,dialog,popup,overlay,backdrop,lightbox,confirm	打开浮窗并暂时阻止操作背景
+MP-050	motion	抽屉面板	Drawer (Off-canvas)	UI 组件 · 浮层与展开	A	drawer,off-canvas,offcanvas,side-menu,navigation-drawer,sheet,sidebar,slide-in	从屏幕侧边滑出的面板
+MP-051	motion	底部面板	Bottom sheet	UI 组件 · 浮层与展开	A	bottom-sheet,sheet,modal-sheet,mobile,slide-up,drag-to-dismiss,panel	从屏幕底部升起的面板
+MP-052	motion	折叠面板	Accordion	UI 组件 · 浮层与展开	A	accordion,collapsible,expand,collapse,disclosure,faq,details	点击标题展开或收起内容
+MP-053	motion	下拉选择框	Dropdown (select)	UI 组件 · 浮层与展开	A	dropdown,dropdown-menu,select,picker,combobox,options,form	点击字段展开选项列表
+MP-054	motion	文字提示	Tooltip	UI 组件 · 浮层与展开	A	tooltip,hint,hover,help,info,title	悬停时显示简短说明
+MP-055	motion	气泡卡片	Popover	UI 组件 · 浮层与展开	A	popover,popup,callout,bubble,flyout,overlay	点击后显示指向触发按钮的小面板
+MP-056	motion	轻提示	Toast notification	UI 组件 · 浮层与展开	A	toast,snackbar,notification,alert,message,auto-dismiss	短消息出现后自动消失
+MP-057	motion	标签页	Tabs	UI 组件 · 切换与输入	A	tabs,tab-bar,tabbed,navigation,switch-view,underline	点击标签切换内容面板
+MP-058	motion	轮播图	Carousel	UI 组件 · 切换与输入	A	carousel,slider,slideshow,gallery,swipe,paging-dots	横向滑动切换展示项
+MP-059	motion	开关	Toggle switch	UI 组件 · 切换与输入	A	toggle,switch,toggle-switch,on-off,boolean,settings	切换设置的开启与关闭状态
+MP-060	motion	分段控制器	Segmented control	UI 组件 · 切换与输入	A	segmented-control,segmented-button,button-group,toggle-group,switcher,view-switch	一排相连按钮用于切换视图
+MP-061	motion	筛选标签	Filter chips	UI 组件 · 切换与输入	A	chips,filter-chips,tags,filter,facets,pills	点击小标签组合筛选条件
+MP-062	motion	范围滑块	Range slider	UI 组件 · 切换与输入	A	range-slider,slider,dual-thumb,min-max,price-filter,range	双滑块选择最小值与最大值
+MP-063	motion	步进器	Stepper (+/−)	UI 组件 · 切换与输入	A	stepper,quantity,number-input,increment,decrement,plus-minus,spin-button	通过加减按钮逐次修改数值
+MP-064	motion	分页	Pagination	UI 组件 · 切换与输入	A	pagination,pager,page-numbers,paging,next-prev,navigation	通过页码切换列表页面
+MP-065	motion	汉堡菜单	Hamburger menu	UI 组件 · 导航与状态反馈	A	hamburger-menu,hamburger,menu-icon,nav-toggle,mobile-menu,menu	三横线图标点击后展开菜单
+MP-066	motion	面包屑导航	Breadcrumbs	UI 组件 · 导航与状态反馈	A	breadcrumbs,breadcrumb,trail,hierarchy,navigation,path	显示页面层级位置的链接路径
+MP-067	motion	巨型菜单	Mega menu	UI 组件 · 导航与状态反馈	A	mega-menu,megamenu,dropdown-navigation,navigation,header-menu,multi-column	主导航展开的宽幅分组链接面板
+MP-068	motion	步骤指示器	Step indicator	UI 组件 · 导航与状态反馈	A	step-indicator,stepper,steps,progress-steps,wizard,multi-step,checkout	显示流程的当前步骤与进度
+MP-069	motion	骨架屏	Skeleton screen	UI 组件 · 导航与状态反馈	A	skeleton,skeleton-screen,placeholder,shimmer,loading,ghost-content	加载时以灰色块预示内容布局
+MP-070	motion	加载转圈	Spinner	UI 组件 · 导航与状态反馈	A	spinner,loading,loader,activity-indicator,progress-circle,busy	旋转圆环表示等待
+MP-071	motion	徽标	Badge	UI 组件 · 导航与状态反馈	A	badge,notification-badge,counter,count,dot,unread	用小圆点或数字显示数量
+MP-072	motion	空状态	Empty state	UI 组件 · 导航与状态反馈	A	empty-state,no-data,zero-state,blank-state,no-results,onboarding	列表没有内容时显示的界面
+MP-073	motion	视差滚动	Parallax scrolling	落地页与网页效果 · 滚动效果	A	parallax,parallax-scrolling,scroll,depth,layers,hero,background	滚动时背景层比内容移动得慢
+MP-074	motion	滚动淡入	Fade-in on scroll	落地页与网页效果 · 滚动效果	A	fade-in,scroll-reveal,reveal-on-scroll,intersection-observer,aos,entrance,scroll	元素进入视口时逐渐出现
+MP-075	motion	吸顶页头	Sticky header	落地页与网页效果 · 滚动效果	A	sticky,sticky-header,fixed-header,position-sticky,navigation,header,scroll	滚动时页头停留在屏幕顶部
+MP-076	motion	滚动固定	Pinning	落地页与网页效果 · 滚动效果	A	pin,pinning,scrolltrigger,gsap,scroll-driven,steps,storytelling	区块固定，滚动推动内部内容变化
+MP-077	motion	横向滚动	Horizontal scroll	落地页与网页效果 · 滚动效果	A	horizontal-scroll,sideways,scrolltrigger,pin,gallery,portfolio,scroll	纵向滚动驱动内容横移
+MP-078	motion	滚动吸附	Scroll snap	落地页与网页效果 · 滚动效果	A	scroll-snap,snap,full-page,sections,css,mandatory,scroll	滚动结束时自动对齐区块
+MP-079	motion	滚动进度条	Scroll progress bar	落地页与网页效果 · 滚动效果	A	progress-bar,reading-progress,scroll-progress,indicator,scroll-driven,article	顶部条显示阅读进度
+MP-080	motion	荧光笔标记动画	Highlighter animation	落地页与网页效果 · 滚动效果	A	highlighter,marker,text-highlight,emphasis,scroll-reveal,copy,underline	重点文字下方逐渐画出色带
+MP-081	motion	悬停抬升	Hover lift	落地页与网页效果 · 悬停与点击交互	A	hover,lift,float,card,shadow,translatey,interaction	悬停时元素抬高并加深阴影
+MP-082	motion	悬停图片放大	Image zoom on hover	落地页与网页效果 · 悬停与点击交互	A	hover,zoom,image,scale,overflow-hidden,thumbnail,gallery	图片在固定边框内放大
+MP-083	motion	光标跟随	Cursor follower	落地页与网页效果 · 悬停与点击交互	A	cursor,custom-cursor,cursor-follower,mouse-follow,lerp,trail,interaction	图形略带延迟地跟随指针
+MP-084	motion	磁吸按钮	Magnetic button	落地页与网页效果 · 悬停与点击交互	A	magnetic,magnetic-button,hover,cursor,elastic,cta,interaction	按钮向附近光标偏移
+MP-085	motion	涟漪效果	Ripple effect	落地页与网页效果 · 悬停与点击交互	A	ripple,ink-ripple,material,click,tap,feedback,button	从点击位置扩散的圆形波纹
+MP-086	motion	下划线动画	Underline animation	落地页与网页效果 · 悬停与点击交互	A	underline,hover,link,navigation,menu,text-link,scalex	悬停时链接下划线从左展开
+MP-087	motion	前后对比滑块	Before/after slider	落地页与网页效果 · 悬停与点击交互	A	before-after,image-comparison,slider,drag,compare,clip,photo	拖动分隔线比较处理前后
+MP-088	motion	离站挽留弹窗	Exit-intent popup	落地页与网页效果 · 悬停与点击交互	A	exit-intent,popup,mouseleave,coupon,conversion,retention,lp	访客准备离开时出现的弹窗
+MP-089	motion	预加载画面	Preloader	落地页与网页效果 · 加载、导航与循环动效	A	preloader,loading-screen,loader,percentage,intro,splash,curtain	页面加载期间显示的过渡界面
+MP-090	motion	懒加载	Lazy loading	落地页与网页效果 · 加载、导航与循环动效	A	lazy-loading,lazy-load,images,placeholder,performance,spinner,gallery	图片接近视口时才开始加载
+MP-091	motion	无限滚动	Infinite scroll	落地页与网页效果 · 加载、导航与循环动效	A	infinite-scroll,endless-scroll,load-more,feed,pagination,spinner,list	滚动到底部时自动加载更多条目
+MP-092	motion	页面转场	Page transition	落地页与网页效果 · 加载、导航与循环动效	A	page-transition,transition,view-transitions,navigation,wipe,barba,spa	连接两个页面的过渡动画
+MP-093	motion	平滑滚动	Smooth scroll	落地页与网页效果 · 加载、导航与循环动效	A	smooth-scroll,scroll-behavior,anchor-link,in-page-link,back-to-top,navigation	页内链接平滑移动到目标位置
+MP-094	motion	跑马灯	Marquee	落地页与网页效果 · 加载、导航与循环动效	A	marquee,ticker,infinite-loop,scrolling-text,logo-strip,band,loop	文字或标志组成连续滚动带
+MP-095	motion	动态渐变	Animated gradient	落地页与网页效果 · 加载、导航与循环动效	A	gradient,animated-gradient,mesh-gradient,background,hero,ambient,loop	背景颜色持续移动和交融
+MP-096	motion	悬浮动画	Floating animation	落地页与网页效果 · 加载、导航与循环动效	A	floating,float,bob,hover-animation,keyframes,translatey,decoration,loop	元素轻柔地上下浮动
+MP-097	style	逆光	Backlighting	摄影效果、光线与风格 · 布光与时段	A	backlighting,backlit,contre-jour,sun behind,haze,glow,halo	光源位于主体后方
+MP-098	style	轮廓光	Rim light	摄影效果、光线与风格 · 布光与时段	A	rim light,rim lighting,edge light,backlight,kicker,outline,studio	后侧光勾勒主体边缘
+MP-099	style	剪影	Silhouette	摄影效果、光线与风格 · 布光与时段	A	silhouette,backlit,sunset,contre-jour,black shape,underexposed	主体成为明亮背景前的深色轮廓
+MP-100	style	分割光	Split lighting	摄影效果、光线与风格 · 布光与时段	A	split lighting,side light,portrait lighting,half face,dramatic,chiaroscuro	侧面光让脸一半明亮、一半阴暗
+MP-101	style	伦勃朗光	Rembrandt lighting	摄影效果、光线与风格 · 布光与时段	A	rembrandt lighting,portrait lighting,triangle,45 degree light,chiaroscuro,painterly	侧上方光在背光脸颊留下亮三角
+MP-102	style	蝴蝶光	Butterfly lighting	摄影效果、光线与风格 · 布光与时段	A	butterfly lighting,paramount lighting,beauty lighting,portrait lighting,overhead light,glamour	正面高位光在鼻下形成蝶形阴影
+MP-103	style	黄金时刻	Golden hour	摄影效果、光线与风格 · 布光与时段	A	golden hour,magic hour,sunset light,warm light,long shadows,low sun	日出后或日落前的低角度暖光
+MP-104	style	蓝调时刻	Blue hour	摄影效果、光线与风格 · 布光与时段	A	blue hour,twilight,dusk,night city,cityscape,deep blue sky	日落后或日出前的深蓝天空时段
+MP-105	style	散景	Bokeh	摄影效果、光线与风格 · 镜头与相机效果	A	bokeh,shallow depth of field,background blur,wide aperture,f/1.4,out of focus,lights	失焦光点化为柔和光斑
+MP-106	style	移轴效果	Tilt-shift	摄影效果、光线与风格 · 镜头与相机效果	A	tilt-shift,miniature,miniature effect,fake miniature,selective focus,toy town,focus band	通过选择性模糊让实景像微缩模型
+MP-107	style	长曝光	Long exposure	摄影效果、光线与风格 · 镜头与相机效果	A	long exposure,light trails,slow shutter,night photography,car trails,motion	延长快门时间，让移动光源留下轨迹
+MP-108	style	追随拍摄	Panning shot	摄影效果、光线与风格 · 镜头与相机效果	A	panning,panning shot,motion blur,speed,sports photography,slow shutter	跟随运动主体，使背景产生拖影
+MP-109	style	镜头眩光	Lens flare	摄影效果、光线与风格 · 镜头与相机效果	A	lens flare,flare,ghosting,sun flare,starburst,cinematic	强光在镜头内产生光环和光斑
+MP-110	style	鱼眼镜头	Fisheye lens	摄影效果、光线与风格 · 镜头与相机效果	A	fisheye,fisheye lens,barrel distortion,ultra wide,8mm,distortion	超广角使中心鼓起、直线弯曲
+MP-111	style	色差	Chromatic aberration	摄影效果、光线与风格 · 镜头与相机效果	A	chromatic aberration,color fringing,rgb split,lens aberration,fringe,glitch	高反差边缘出现不同颜色的色边
+MP-112	style	暗角	Vignette	摄影效果、光线与风格 · 镜头与相机效果	A	vignette,vignetting,dark corners,edge darkening,lens falloff,focus	画面四角变暗，视线集中到中央
+MP-113	style	高调	High-key	摄影效果、光线与风格 · 色调与后期风格	A	high-key,high key,bright,white background,airy,low contrast	整体明亮、接近白色且阴影很浅
+MP-114	style	低调	Low-key	摄影效果、光线与风格 · 色调与后期风格	A	low-key,low key,dark,black background,moody,dramatic,chiaroscuro	以暗色为主，只突出受光部分
+MP-115	style	黑白	Black and white	摄影效果、光线与风格 · 色调与后期风格	A	black and white,monochrome,b&w,grayscale,desaturated,classic	去除颜色，仅保留明暗
+MP-116	style	双色调	Duotone	摄影效果、光线与风格 · 色调与后期风格	A	duotone,two-tone,gradient map,color overlay,poster,graphic	用一种颜色映射暗部，另一种映射亮部
+MP-117	style	青橙色调	Teal and orange	摄影效果、光线与风格 · 色调与后期风格	A	teal and orange,orange and teal,cinematic,color grading,blockbuster,film look	阴影偏青，肤色与高光偏橙
+MP-118	style	胶片颗粒	Film grain	摄影效果、光线与风格 · 色调与后期风格	A	film grain,grain,noise,analog,35mm film,texture,warm tone	画面覆盖细微胶片质感颗粒
+MP-119	style	漏光	Light leak	摄影效果、光线与风格 · 色调与后期风格	A	light leak,film leak,vintage,analog,lomo,warm glow	红橙色光像漏入胶片一样侵入画面
+MP-120	style	双重曝光	Double exposure	摄影效果、光线与风格 · 色调与后期风格	A	double exposure,multiple exposure,blend,silhouette,surreal,composite	两幅影像叠合在同一画面
+MP-121	motion	预备动作	Anticipation	动态图形（第 2 弹） · 动效技巧	A	anticipation,wind-up,squash,character,jump,dash,animation-principle	运动前先向反方向稍稍蓄力
+MP-122	motion	跟随动作	Follow-through	动态图形（第 2 弹） · 动效技巧	A	follow-through,overlapping-action,secondary-motion,spring,drag,character,animation-principle	主体停下后，局部仍延迟摆动
+MP-123	motion	弹跳	Bounce	动态图形（第 2 弹） · 动效技巧	A	bounce,drop,gravity,ball,physics,landing,easing	落下后越弹越低直至停下
+MP-124	motion	随机抖动	Wiggle	动态图形（第 2 弹） · 动效技巧	A	wiggle,jitter,shake,random,noise,bell,notification	小幅、随机地持续晃动
+MP-125	motion	脉冲动画	Pulse	动态图形（第 2 弹） · 动效技巧	A	pulse,heartbeat,throb,scale,loop,like,attention	像心跳一样有节奏地缩放
+MP-126	motion	运动路径	Motion path	动态图形（第 2 弹） · 动效技巧	A	motion-path,path,curve,trajectory,follow-path,orient-to-path,loop	沿设定的曲线移动
+MP-127	motion	往返循环	Ping-pong loop	动态图形（第 2 弹） · 动效技巧	A	ping-pong,loop,boomerang,yoyo,reverse,back-and-forth,loader	正放后倒放，反复来回
+MP-128	motion	定格动画风格	Stop-motion style	动态图形（第 2 弹） · 动效技巧	A	stop-motion,choppy,frame-rate,on-twos,jitter,handmade,claymation	抽帧后动作一顿一顿
+MP-129	motion	文字乱码效果	Text scramble	动态图形（第 2 弹） · 文字与图形	A	text-scramble,scramble,decode,shuffle,random,text,hacker	字符随机变换后定格为正确文字
+MP-130	motion	波浪文字	Wave text	动态图形（第 2 弹） · 文字与图形	A	wave-text,wave,text,letters,stagger,bounce,kinetic-type	文字像波浪一样依次上下起伏
+MP-131	motion	路径文字	Text on a path	动态图形（第 2 弹） · 文字与图形	A	text-on-path,path-text,curved-text,text,marquee,wave,scroll	文字沿线条或曲线流动
+MP-132	motion	可变字体动画	Variable font animation	动态图形（第 2 弹） · 文字与图形	A	variable-font,font-weight,typography,text,weight,kinetic-type	文字粗细平滑变化
+MP-133	motion	文字遮罩	Text mask	动态图形（第 2 弹） · 文字与图形	A	text-mask,mask,clipping-mask,knockout,text,typography,title	镂空成文字形状，透出内部画面
+MP-134	motion	中继器	Repeater	动态图形（第 2 弹） · 文字与图形	A	repeater,duplicate,radial,array,clone,pattern,loader	复制图形并排列旋转
+MP-135	motion	万花筒	Kaleidoscope	动态图形（第 2 弹） · 文字与图形	A	kaleidoscope,symmetry,mirror,mandala,pattern,radial,psychedelic	像万花筒一样对称展开
+MP-136	motion	线条抖动	Line boil	动态图形（第 2 弹） · 文字与图形	A	line-boil,boil,hand-drawn,wobble,jitter,sketch,frame-by-frame	手绘线条逐帧轻微抖动
+MP-137	motion	推入转场	Push transition	动态图形（第 2 弹） · 转场与强调	A	push,push-transition,slide,transition,scene-change,carousel	下一画面把当前画面推出
+MP-138	motion	百叶窗转场	Blinds transition	动态图形（第 2 弹） · 转场与强调	A	blinds,venetian-blinds,stripes,transition,wipe,scene-change	从细条缝隙中打开下一画面
+MP-139	motion	立方体转场	Cube transition	动态图形（第 2 弹） · 转场与强调	A	cube,cube-transition,3d,rotate,transition,perspective	像立方体旋转一样切换画面
+MP-140	motion	翻页转场	Page curl	动态图形（第 2 弹） · 转场与强调	A	page-curl,page-turn,page-peel,paper,book,transition	像纸张一样卷起，翻到下一页
+MP-141	motion	像素化转场	Pixelate	动态图形（第 2 弹） · 转场与强调	A	pixelate,mosaic,pixel,transition,retro,8-bit,scene-change	马赛克逐渐变粗后切换画面
+MP-142	motion	玻璃碎裂	Shatter	动态图形（第 2 弹） · 转场与强调	A	shatter,glass-break,broken-glass,shards,crack,transition,impact	像玻璃一样碎裂，碎片飞散
+MP-143	motion	爆炸图	Exploded view	动态图形（第 2 弹） · 转场与强调	A	exploded-view,explode,layers,isometric,product,breakdown,explainer	零件分离，展示内部结构
+MP-144	motion	分屏	Split screen	动态图形（第 2 弹） · 转场与强调	A	split-screen,multi-screen,panels,side-by-side,comparison,layout	分割画面，同时展示多个场景
+MP-145	motion	滚动时间轴	Timeline on scroll	落地页与网页效果（第 2 弹） · 滚动效果	A	timeline,scroll,history,milestones,scroll-driven,progress-line	滚动时时间轴的线条随之延伸
+MP-146	motion	滚动文字显现	Scroll text reveal	落地页与网页效果（第 2 弹） · 滚动效果	A	scroll,text-reveal,scroll-driven,typography,opacity,storytelling	随着阅读，文字逐字变深
+MP-147	motion	堆叠卡片	Stacking cards	落地页与网页效果（第 2 弹） · 滚动效果	A	stacking-cards,sticky,scroll,cards,position-sticky,steps	滚动时卡片层层叠起
+MP-148	motion	滚动切换背景色	Background color change on scroll	落地页与网页效果（第 2 弹） · 滚动效果	A	background-color,scroll,section,color-transition,scroll-driven,storytelling	按区块切换页面背景色
+MP-149	motion	滚动隐藏页头	Hide-on-scroll header	落地页与网页效果（第 2 弹） · 滚动效果	A	header,hide-on-scroll,headroom,navigation,sticky-header,scroll-direction	向下滚动时隐藏，向上滚动时出现
+MP-150	motion	滚动监听	Scrollspy	落地页与网页效果（第 2 弹） · 滚动效果	A	scrollspy,table-of-contents,toc,navigation,active-state,scroll	目录高亮当前阅读的章节
+MP-151	motion	回到顶部按钮	Back-to-top button	落地页与网页效果（第 2 弹） · 滚动效果	A	back-to-top,scroll-to-top,button,navigation,floating-button,smooth-scroll	往下滚动后出现，点击回到顶部
+MP-152	motion	滚动放大	Zoom on scroll	落地页与网页效果（第 2 弹） · 滚动效果	A	zoom,scroll,image,scale,scroll-driven,hero,fullscreen	图片随滚动放大至铺满屏幕
+MP-153	motion	3D 倾斜	3D tilt on hover	落地页与网页效果（第 2 弹） · 鼠标与输入交互	A	tilt,3d,hover,perspective,card,glare,parallax	卡片随光标方向立体倾斜
+MP-154	motion	聚光灯悬停	Spotlight hover	落地页与网页效果（第 2 弹） · 鼠标与输入交互	A	spotlight,hover,glow,cursor,radial-gradient,dark-mode,card	只有光标周围变亮
+MP-155	motion	悬停切换图片	Image swap on hover	落地页与网页效果（第 2 弹） · 鼠标与输入交互	A	image-swap,hover,crossfade,product-card,ecommerce,thumbnail	悬停时换成另一张照片
+MP-156	motion	悬停文字翻滚	Text roll on hover	落地页与网页效果（第 2 弹） · 鼠标与输入交互	A	text-roll,hover,menu,link,stagger,typography	文字向上翻转并替换
+MP-157	motion	悬停图片预览	Hover image reveal	落地页与网页效果（第 2 弹） · 鼠标与输入交互	A	hover,image-reveal,list,cursor-follow,preview,portfolio	悬停列表项时显示对应照片
+MP-158	motion	浮动标签	Floating label	落地页与网页效果（第 2 弹） · 鼠标与输入交互	A	floating-label,form,input,label,focus,material-design	开始输入时标签上移
+MP-159	motion	实时校验	Inline validation	落地页与网页效果（第 2 弹） · 鼠标与输入交互	A	validation,form,inline-validation,error-message,input,feedback	输入时即时显示对错
+MP-160	motion	加载按钮	Loading button	落地页与网页效果（第 2 弹） · 鼠标与输入交互	A	loading-button,button,spinner,submit,success-state,microinteraction	点击后在按钮内显示加载中到完成
+MP-161	motion	视图过渡	View transition (shared element)	落地页与网页效果（第 2 弹） · 亮点展示	A	view-transition,shared-element,page-transition,morph,gallery,navigation	列表中的照片直接展开为详情页
+MP-162	motion	灯箱	Lightbox	落地页与网页效果（第 2 弹） · 亮点展示	A	lightbox,modal,gallery,image,overlay,zoom	点击图片后在变暗的背景上放大
+MP-163	motion	图片热点	Hotspots	落地页与网页效果（第 2 弹） · 亮点展示	A	hotspots,image,tooltip,pulse,product,interactive-image	点击图片上的圆点显示说明
+MP-164	motion	倒计时	Countdown timer	落地页与网页效果（第 2 弹） · 亮点展示	A	countdown,timer,deadline,campaign,flip,urgency	显示距截止时间的剩余时间并递减
+MP-165	motion	动态形状分隔线	Animated shape divider	落地页与网页效果（第 2 弹） · 亮点展示	A	shape-divider,wave,section-divider,svg,ambient,loop	持续摆动的波浪形区块分隔线
+MP-166	motion	点赞动画	Like button animation	落地页与网页效果（第 2 弹） · 亮点展示	A	like-button,heart,microinteraction,burst,favorite,counter	点击后爱心迸发弹出
+MP-167	motion	向下滚动提示	Scroll-down cue	落地页与网页效果（第 2 弹） · 亮点展示	A	scroll-cue,scroll-indicator,scroll-down,hero,arrow,loop	持续循环、引导向下滚动的动画
+MP-168	motion	背景视频	Background video	落地页与网页效果（第 2 弹） · 亮点展示	A	background-video,hero,video,autoplay,loop,first-view	首屏背景中播放视频
+MP-169	motion	垂直升降镜头	Pedestal	镜头运动与转场（第 2 弹） · 镜头运动	A	pedestal,boom,vertical move,rise,elevate,camera move,no tilt	相机整体垂直上下平移
+MP-170	motion	横滚镜头	Barrel roll	镜头运动与转场（第 2 弹） · 镜头运动	A	barrel roll,roll,360,rotate,spin,aerial,camera move	相机绕镜头光轴旋转一整圈
+MP-171	motion	移动延时	Hyperlapse	镜头运动与转场（第 2 弹） · 镜头运动	A	hyperlapse,time-lapse,moving timelapse,fast forward,travel,city,camera move	相机边移动边拍的延时摄影
+MP-172	motion	长镜头	Long take	镜头运动与转场（第 2 弹） · 镜头运动	A	long take,oner,one shot,continuous,no cut,sequence shot,camera move	不切换，一个镜头连续拍到底
+MP-173	motion	斯坦尼康	Steadicam	镜头运动与转场（第 2 弹） · 镜头运动	A	steadicam,gimbal,stabilizer,smooth,glide,floating,camera move	消除抖动，平稳流畅地移动
+MP-174	motion	背后跟拍	Follow shot	镜头运动与转场（第 2 弹） · 镜头运动	A	follow shot,follow,behind,third person,trail,walk,camera move	跟在主体身后移动
+MP-175	motion	固定镜头	Locked-off shot	镜头运动与转场（第 2 弹） · 镜头运动	A	locked-off,locked off,static shot,fixed camera,tripod,static,still camera	相机固定不动，只有主体移动
+MP-176	motion	穿越镜头	Fly-through	镜头运动与转场（第 2 弹） · 镜头运动	A	fly-through,flythrough,through the window,pass through,drone,interior,camera move	穿过窗户或门进入下一个空间
+MP-177	motion	低角度镜头	Low angle	镜头运动与转场（第 2 弹） · 角度与构图	A	low angle,worm's eye,look up,from below,power,heroic,angle	从低处向上拍
+MP-178	motion	高角度镜头	High angle	镜头运动与转场（第 2 弹） · 角度与构图	A	high angle,look down,from above,overhead,vulnerable,angle	从高处向下拍
+MP-179	motion	POV 镜头	POV shot	镜头运动与转场（第 2 弹） · 角度与构图	A	pov,point of view,first person,subjective,eyes,hands,angle	以角色的视线观看
+MP-180	motion	过肩镜头	Over-the-shoulder	镜头运动与转场（第 2 弹） · 角度与构图	A	over-the-shoulder,ots,dialogue,conversation,shoulder,two shot,angle	越过一人的肩膀拍另一人
+MP-181	motion	鸟瞰镜头	Bird's-eye view	镜头运动与转场（第 2 弹） · 角度与构图	A	bird's-eye,birds eye,top-down,overhead,straight down,aerial,angle	从正上方垂直向下拍
+MP-182	motion	深焦镜头	Deep focus	镜头运动与转场（第 2 弹） · 角度与构图	A	deep focus,depth of field,everything sharp,f/16,small aperture,pan focus,focus	从近处到远处全部清晰
+MP-183	motion	定场镜头	Establishing shot	镜头运动与转场（第 2 弹） · 角度与构图	A	establishing shot,wide shot,location,opening,scene setting,aerial,framing	开场交代地点的远景
+MP-184	motion	大特写	Extreme close-up	镜头运动与转场（第 2 弹） · 角度与构图	A	extreme close-up,ecu,close-up,eye,detail,macro,framing	只放大眼睛或指尖等局部
+MP-185	motion	插入镜头	Insert shot	镜头运动与转场（第 2 弹） · 转场与剪辑	A	insert shot,insert,detail,close-up,cut in,prop,edit	插入同一场景中的细节
+MP-186	motion	变形剪切	Morph cut	镜头运动与转场（第 2 弹） · 转场与剪辑	A	morph cut,morph,seamless,interview,talking head,edit,transition	平滑衔接相同构图的两段画面
+MP-187	motion	淡出到黑场	Fade to black	镜头运动与转场（第 2 弹） · 转场与剪辑	A	fade to black,fade out,fade in,black,ending,transition	画面逐渐变暗直至全黑
+MP-188	motion	圈出	Iris out	镜头运动与转场（第 2 弹） · 转场与剪辑	A	iris out,iris in,iris wipe,circle,old film,cartoon,transition	圆形窗口收拢，画面变黑
+MP-189	motion	切出镜头	Cutaway	镜头运动与转场（第 2 弹） · 转场与剪辑	A	cutaway,reaction shot,b-roll,cut away,audience,edit	切到其他对象后再切回
+MP-190	motion	交叉剪辑	Cross-cutting	镜头运动与转场（第 2 弹） · 转场与剪辑	A	cross-cutting,parallel editing,intercut,parallel action,chase,edit	交替呈现同时发生的两个场景
+MP-191	motion	子弹时间	Bullet time	镜头运动与转场（第 2 弹） · 转场与剪辑	A	bullet time,time slice,frozen moment,orbit,slow motion,matrix,effect	时间静止，相机绕主体旋转
+MP-192	motion	蒙太奇	Montage	镜头运动与转场（第 2 弹） · 转场与剪辑	A	montage,sequence,training montage,time passing,quick cuts,edit	用一连串短镜头压缩时间
+MP-193	style	水彩画	Watercolor	图像生成常用的画风名称 · 绘画与版画	A	watercolor,painting,soft,bleed,hand-painted,paper	颜色晕染、留出纸白的淡雅画
+MP-194	style	厚涂油画	Impasto oil painting	图像生成常用的画风名称 · 绘画与版画	A	impasto,oil painting,thick paint,brush strokes,palette knife,painting	颜料堆厚，笔触清晰可见
+MP-195	style	水墨画	Ink wash painting (sumi-e)	图像生成常用的画风名称 · 绘画与版画	A	ink wash,sumi-e,monochrome,japanese,brush,black ink	只用墨色浓淡与晕染来画
+MP-196	style	浮世绘木版画	Ukiyo-e woodblock print	图像生成常用的画风名称 · 绘画与版画	A	ukiyo-e,woodblock,japanese print,flat color,edo,printmaking	轮廓线加平涂色块的木版画
+MP-197	style	点彩画	Pointillism	图像生成常用的画风名称 · 绘画与版画	A	pointillism,dots,stipple,painting,texture,colorful	用一个个小色点排列成画
+MP-198	style	彩色铅笔画	Colored pencil drawing	图像生成常用的画风名称 · 绘画与版画	A	colored pencil,pencil drawing,hand-drawn,paper texture,sketch,crayon	细笔触层层叠加，可见纸纹
+MP-199	style	麻胶版画	Linocut print	图像生成常用的画风名称 · 绘画与版画	A	linocut,block print,black and white,printmaking,carved,woodcut	刻版印出的粗黑白线条
+MP-200	style	彩绘玻璃	Stained glass	图像生成常用的画风名称 · 绘画与版画	A	stained glass,glass,lead lines,mosaic,window,glowing	黑色铅条分隔的透光彩色玻璃
+MP-201	style	波普艺术	Pop art	图像生成常用的画风名称 · 平面设计风格	A	pop art,halftone,comic,primary colors,bold outline,silkscreen	原色色块、粗黑轮廓加少量网点
+MP-202	style	霓虹灯招牌	Neon sign	图像生成常用的画风名称 · 平面设计风格	A	neon,neon sign,glow,night,tube light,sign	在暗墙上用发光灯管勾出形状
+MP-203	style	装饰艺术（Art Deco）	Art Deco	图像生成常用的画风名称 · 平面设计风格	A	art deco,1920s,gold,geometric,symmetry,poster	金与黑、放射直线与左右对称
+MP-204	style	新艺术运动（Art Nouveau）	Art Nouveau	图像生成常用的画风名称 · 平面设计风格	A	art nouveau,1900s,floral,ornament,curves,poster	以花草曲线勾边的装饰风格
+MP-205	style	Risograph 孔版印刷	Risograph print	图像生成常用的画风名称 · 平面设计风格	A	risograph,riso,print,misregistration,grain,zine	两三种油墨略微错位叠印
+MP-206	style	层叠纸雕	Layered paper art	图像生成常用的画风名称 · 平面设计风格	A	paper cut,layered paper,papercut,shadow box,depth,craft	彩纸剪开层层叠放，靠阴影做出纵深
+MP-207	style	扁平插画	Flat illustration	图像生成常用的画风名称 · 平面设计风格	A	flat,flat design,vector,minimal,illustration,no outline	只有平涂色块，没有线条和阴影
+MP-208	style	线稿	Line art	图像生成常用的画风名称 · 平面设计风格	A	line art,pen drawing,ink,outline,monoline,drawing	只用单色线条，不上色
+MP-209	style	像素画	Pixel art	图像生成常用的画风名称 · 数字、立体与材质	A	pixel art,dot art,8-bit,retro game,sprite,low resolution	用方格像素画出的游戏风
+MP-210	style	体素艺术	Voxel art	图像生成常用的画风名称 · 数字、立体与材质	A	voxel,voxel art,cubes,blocks,3d,diorama	用小立方体堆成的3D
+MP-211	style	低多边形（Low poly）	Low poly	图像生成常用的画风名称 · 数字、立体与材质	A	low poly,polygon,faceted,triangles,3d,geometric	用三角面拼成的3D
+MP-212	style	纸模型	Papercraft	图像生成常用的画风名称 · 数字、立体与材质	A	papercraft,paper model,folded paper,origami,craft,3d	纸张折叠粘贴组成的立体模型
+MP-213	style	黏土动画风	Clay animation style	图像生成常用的画风名称 · 数字、立体与材质	A	claymation,clay,plasticine,stop motion,handmade,3d	用黏土捏成、留着指纹的立体造型
+MP-214	style	刺绣	Embroidery	图像生成常用的画风名称 · 数字、立体与材质	A	embroidery,stitch,thread,fabric,textile,handmade	用彩线在布上绣出图案
+MP-215	style	合成器浪潮（Synthwave）	Synthwave	图像生成常用的画风名称 · 数字、立体与材质	A	synthwave,retrowave,80s,neon grid,outrun,retro	80年代风的霓虹网格与条纹夕阳
+MP-216	style	蓝图	Blueprint	图像生成常用的画风名称 · 数字、立体与材质	A	blueprint,technical drawing,schematic,plan,engineering,white lines	蓝底白线的设计图
+MP-217	layout	维恩图	Venn diagram	资料中常用的图解与图表名称 · 整理思路的图	A	venn,venn diagram,overlap,intersection,compare,common ground,circles	用重叠的圆表示共同点
+MP-218	layout	四象限矩阵（2×2）	2x2 matrix	资料中常用的图解与图表名称 · 整理思路的图	A	2x2 matrix,quadrant,four quadrants,prioritization,positioning,axes,strategy	用纵横两条轴分成四块
+MP-219	layout	逻辑树	Logic tree (issue tree)	资料中常用的图解与图表名称 · 整理思路的图	A	logic tree,issue tree,tree diagram,breakdown,mece,problem solving,branches	把一个问题按分支拆解
+MP-220	layout	金字塔图	Pyramid diagram	资料中常用的图解与图表名称 · 整理思路的图	A	pyramid,pyramid diagram,hierarchy,layers,levels,triangle,stack	由下往上叠起的层级
+MP-221	layout	思维导图	Mind map	资料中常用的图解与图表名称 · 整理思路的图	A	mind map,brainstorm,ideas,radial,branches,central topic,mindmap	从中心向四周发散联想
+MP-222	layout	流程图	Flowchart	资料中常用的图解与图表名称 · 整理思路的图	A	flowchart,flow chart,process,decision,diamond,steps,procedure,yes no	用菱形分支一步步走完流程
+MP-223	layout	循环图	Cycle diagram	资料中常用的图解与图表名称 · 整理思路的图	A	cycle,cycle diagram,loop,pdca,circular process,ring,iteration	箭头连成一圈，循环往复
+MP-224	layout	鱼骨图	Fishbone diagram	资料中常用的图解与图表名称 · 整理思路的图	A	fishbone,fishbone diagram,ishikawa,cause and effect,root cause,causes,quality	以鱼骨的形状列出原因
+MP-225	layout	散点图	Scatter plot	资料中常用的图解与图表名称 · 展示数字的图表	A	scatter plot,scatter chart,correlation,dots,trend line,xy chart,data	用点的分布看两个数字的关系
+MP-226	layout	气泡图	Bubble chart	资料中常用的图解与图表名称 · 展示数字的图表	A	bubble chart,bubble,three variables,circle size,portfolio,xy chart,data	用圆的大小表示第三个数字
+MP-227	layout	热力图	Heatmap	资料中常用的图解与图表名称 · 展示数字的图表	A	heatmap,heat map,matrix,color scale,table,density,calendar heatmap	用颜色深浅填充表格的格子
+MP-228	layout	雷达图	Radar chart	资料中常用的图解与图表名称 · 展示数字的图表	A	radar chart,spider chart,web chart,polygon,compare,skills,balance	用蛛网的形状比较多个项目
+MP-229	layout	仪表图	Gauge chart	资料中常用的图解与图表名称 · 展示数字的图表	A	gauge,gauge chart,speedometer,dial,kpi,progress,needle	用半圆表盘和指针显示达成率
+MP-230	layout	组合图（柱形图＋折线图）	Combo chart (bar + line)	资料中常用的图解与图表名称 · 展示数字的图表	A	combo chart,combination chart,bar and line,dual axis,secondary axis,chart,data	柱形和折线叠在一张图里（左右两个刻度）
+MP-231	layout	象形图（图标阵列）	Pictogram chart (icon array)	资料中常用的图解与图表名称 · 展示数字的图表	A	pictogram,pictograph,icon array,isotype,people icons,percentage,infographic	用人或物的图标数量表示比例
+MP-232	layout	百分比堆积条形图	100% stacked bar chart	资料中常用的图解与图表名称 · 展示数字的图表	A	100% stacked bar,stacked bar chart,percentage bar,breakdown,composition,share,proportion	把条按比例分段，比较构成
+MP-233	layout	甘特图	Gantt chart	资料中常用的图解与图表名称 · 展示流程与全局的图	A	gantt,gantt chart,schedule,project plan,timeline bars,tasks,roadmap	在日期刻度上用横条排出工作期间
+MP-234	layout	时间轴	Timeline	资料中常用的图解与图表名称 · 展示流程与全局的图	A	timeline,history,chronology,milestones,events,roadmap,time line	在一条线上按时间顺序排列事件
+MP-235	layout	漏斗图	Funnel chart	资料中常用的图解与图表名称 · 展示流程与全局的图	A	funnel,funnel chart,conversion,sales funnel,drop-off,stages,marketing	人数逐级减少的漏斗
+MP-236	layout	客户旅程地图	Customer journey map	资料中常用的图解与图表名称 · 展示流程与全局的图	A	customer journey map,journey map,user journey,customer experience,touchpoints,emotions,ux	并列各阶段的行为和心情起伏
+MP-237	layout	矩形树图	Treemap	资料中常用的图解与图表名称 · 展示流程与全局的图	A	treemap,tree map,part to whole,breakdown,rectangles,hierarchy,share	用方块大小表示整体的构成
+MP-238	layout	泳道图	Swimlane diagram	资料中常用的图解与图表名称 · 展示流程与全局的图	A	swimlane,swimlane diagram,cross-functional flowchart,lanes,process,responsibilities,workflow	按负责人分泳道排列步骤
+MP-239	layout	V 形流程图	Chevron process	资料中常用的图解与图表名称 · 展示流程与全局的图	A	chevron,chevron process,process arrows,steps,phases,smartart,roadmap	横向排列箭头形状的步骤
+MP-240	layout	同心圆图	Concentric circle diagram	资料中常用的图解与图表名称 · 展示流程与全局的图	A	concentric circles,tam sam som,market size,nested circles,onion diagram,target market,layers	用嵌套的圆逐层缩小市场范围
+MP-241	motion	滚动叙事	Scrollytelling	落地页与网页效果（第 3 弹） · 滚动与拖拽效果	A	scrollytelling,scroll,sticky,storytelling,scroll-driven,pinned-graphic	往下阅读时，固定在旁边的图随之切换
+MP-242	motion	滚动序列帧动画	Image sequence on scroll	落地页与网页效果（第 3 弹） · 滚动与拖拽效果	A	image-sequence,scroll,frames,product,360,scrub,canvas	产品随着滚动旋转
+MP-243	motion	滚动速度倾斜	Velocity skew	落地页与网页效果（第 3 弹） · 滚动与拖拽效果	A	velocity,skew,scroll,gallery,gsap,speed	快速滚动时图片倾斜着流过
+MP-244	motion	分屏反向滚动	Multi-scroll (split scrolling)	落地页与网页效果（第 3 弹） · 滚动与拖拽效果	A	multiscroll,split-scrolling,opposite,columns,scroll,fullpage	左右两栏朝相反方向滚动
+MP-245	motion	收缩式页眉	Shrinking header	落地页与网页效果（第 3 弹） · 滚动与拖拽效果	A	header,shrink,navbar,scroll,sticky,pill,floating-nav	滚动时缩成细长的悬浮胶囊形
+MP-246	motion	揭示式页脚	Reveal footer	落地页与网页效果（第 3 弹） · 滚动与拖拽效果	A	footer,reveal,sticky-footer,curtain,scroll,parallax	正文上移，露出固定在底部的页脚
+MP-247	motion	封面流（Cover Flow）	Cover Flow	落地页与网页效果（第 3 弹） · 滚动与拖拽效果	A	cover-flow,carousel,3d,gallery,album,reflection,coverflow	倾斜的封面旋转到正中
+MP-248	motion	无限画布	Infinite canvas	落地页与网页效果（第 3 弹） · 滚动与拖拽效果	A	infinite-canvas,drag,pan,grid,portfolio,explore	向任意方向拖动浏览，没有尽头
+MP-249	motion	Dock 放大效果	Dock magnification	落地页与网页效果（第 3 弹） · 指针交互	A	dock,magnification,macos,hover,menu,icons	离光标越近的图标越大
+MP-250	motion	全息卡片	Holographic card	落地页与网页效果（第 3 弹） · 指针交互	A	holographic,holo,foil,card,tilt,rainbow,hover	倾斜时彩虹光泽在表面流动
+MP-251	motion	图片拖尾	Image trail	落地页与网页效果（第 3 弹） · 指针交互	A	image-trail,cursor,mouse-trail,portfolio,hover,gallery	光标经过的地方排出一串照片
+MP-252	motion	流体模拟	Fluid simulation	落地页与网页效果（第 3 弹） · 指针交互	A	fluid,simulation,webgl,cursor,smoke,ink,interactive-background	光标搅起旋转的彩色烟雾
+MP-253	motion	刮刮卡	Scratch to reveal	落地页与网页效果（第 3 弹） · 指针交互	A	scratch-card,reveal,coupon,canvas,drag,gamification	刮开后露出下面的图案
+MP-254	motion	滑动卡片	Swipe cards	落地页与网页效果（第 3 弹） · 指针交互	A	swipe,cards,tinder,drag,stack,mobile,gesture	向左或向右甩出卡片
+MP-255	motion	翻牌显示（Split-flap）	Split-flap display	落地页与网页效果（第 3 弹） · 指针交互	A	split-flap,solari,flip,departure-board,text,retro	像车站时刻牌一样逐字翻转更换
+MP-256	motion	FLIP 动画	FLIP animation	落地页与网页效果（第 3 弹） · 指针交互	A	flip,layout-animation,filter,shuffle,grid,transition	筛选后卡片滑动到新的位置重新排列
+MP-257	motion	液态玻璃	Liquid glass	落地页与网页效果（第 3 弹） · 背景与质感	A	liquid-glass,glass,refraction,lens,navbar,apple	像水做的透镜一样弯曲背后的画面
+MP-258	motion	长虹玻璃效果	Fluted glass	落地页与网页效果（第 3 弹） · 背景与质感	A	fluted-glass,reeded-glass,ribbed,glass,distortion,background	透过竖纹玻璃看到晃动的色彩
+MP-259	motion	液态金属	Liquid metal	落地页与网页效果（第 3 弹） · 背景与质感	A	liquid-metal,chrome,metallic,shader,reflection,typography	反光像熔化的金属一样流动
+MP-260	motion	焦散	Caustics	落地页与网页效果（第 3 弹） · 背景与质感	A	caustics,water,shader,webgl,pool,light,background	水底摇曳的光网
+MP-261	motion	树影光斑	Dappled light	落地页与网页效果（第 3 弹） · 背景与质感	A	dappled-light,leaf-shadow,komorebi,sunlight,shadow-overlay,background	叶影和阳光在墙上摇曳
+MP-262	motion	等高线纹理	Topographic contour lines	落地页与网页效果（第 3 弹） · 背景与质感	A	topographic,contour-lines,terrain,pattern,background,map	等高线缓缓变换形状
+MP-263	motion	半色调	Halftone	落地页与网页效果（第 3 弹） · 背景与质感	A	halftone,dots,print,screen,retro,pop-art	用网点的大小呈现画面
+MP-264	motion	CRT 显像管效果	CRT effect	落地页与网页效果（第 3 弹） · 背景与质感	A	crt,scanlines,retro,vhs,arcade,chromatic-aberration	用扫描线和光晕做出老式显像管的感觉

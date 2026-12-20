@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S-002 暗场科技 · 样片</title>
+<style>
+  html,body{margin:0;height:100%;background:#05070d;overflow:hidden}
+  #wrap{position:fixed;inset:0;display:grid;place-items:center}
+  #stage{position:relative;width:960px;height:540px;transform-origin:center;overflow:hidden;
+         background:#0B0E17;color:#F1F5F9;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif}
+  .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(148,163,184,.06) 1px,transparent 1px),
+           linear-gradient(90deg,rgba(148,163,184,.06) 1px,transparent 1px);background-size:48px 48px}
+  .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45}
+  .orb1{width:420px;height:420px;background:#38BDF8;left:-60px;top:-80px}
+  .orb2{width:460px;height:460px;background:#818CF8;right:-90px;bottom:-120px}
+  .card{position:absolute;left:96px;right:96px;top:92px;bottom:92px;border-radius:22px;
+        background:rgba(22,28,44,.62);border:1px solid rgba(255,255,255,.12);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 24px 60px rgba(0,0,0,.45);
+        backdrop-filter:blur(18px);padding:38px 44px;display:flex;flex-direction:column;justify-content:space-between}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:99px;
+        background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:#7DD3FC;
+        font:600 12px/1 ui-monospace,Menlo,monospace;width:fit-content}
+  .dot{width:7px;height:7px;border-radius:50%;background:#38BDF8;box-shadow:0 0 10px #38BDF8}
+  h1{margin:16px 0 6px;font-size:46px;letter-spacing:-.02em;line-height:1.15;
+     background:linear-gradient(120deg,#FFFFFF 30%,#93C5FD 100%);-webkit-background-clip:text;color:transparent}
+  .desc{color:#94A3B8;font-size:17px;margin:0}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+  .m{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px 18px}
+  .m small{display:block;color:#94A3B8;font:12px/1 ui-monospace,Menlo,monospace;margin-bottom:8px}
+  .m b{font:700 28px/1 ui-monospace,Menlo,monospace;color:#38BDF8}
+  .bar{height:4px;background:rgba(255,255,255,.08);border-radius:4px;margin-top:12px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#38BDF8,#818CF8);border-radius:4px}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="grid-bg"></div>
+  <div class="orb orb1" id="o1"></div>
+  <div class="orb orb2" id="o2"></div>
+  <div class="card" id="card">
+    <div>
+      <div class="pill"><span class="dot"></span>AURORA GLASS · S-002</div>
+      <h1>信息熵与压缩极限</h1>
+      <p class="desc">暗场高对比 · 极光柔光 · 半透明磨砂层级</p>
+    </div>
+    <div class="metrics">
+      <div class="m"><small>ENTROPY / BIT</small><b id="v1">0.00</b><div class="bar"><i id="b1"></i></div></div>
+      <div class="m"><small>COMPRESSION</small><b id="v2">0%</b><div class="bar"><i id="b2"></i></div></div>
+      <div class="m"><small>BANDWIDTH</small><b id="v3">0.0×</b><div class="bar"><i id="b3"></i></div></div>
+    </div>
+  </div>
+</div></div>
+<script>
+const CYCLE = 4.6;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const ease = {
+  outCubic: p => 1 - Math.pow(1 - p, 3),
+  inOutCubic: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+};
+const $ = id => document.getElementById(id);
+
+function render(t) {
+  const a = (t / CYCLE) * Math.PI * 2;
+  $('o1').style.transform = `translate(${Math.cos(a) * 45}px, ${Math.sin(a) * 30}px)`;
+  $('o2').style.transform = `translate(${-Math.cos(a) * 50}px, ${-Math.sin(a) * 35}px)`;
+
+  const pIn = ease.outCubic(seg(t, 0.1, 0.85));
+  const pOut = ease.inOutCubic(seg(t, 3.8, 4.45));
+  const vis = pIn * (1 - pOut);
+  $('card').style.opacity = vis;
+  $('card').style.transform = `translateY(${lerp(24, 0, pIn) + lerp(0, -16, pOut)}px) scale(${lerp(0.97, 1, pIn)})`;
+
+  const pNum = ease.outCubic(seg(t, 0.45, 2.0));
+  $('v1').textContent = (3.42 * pNum).toFixed(2);
+  $('b1').style.width = `${76 * pNum}%`;
+  $('v2').textContent = `${Math.round(84 * pNum)}%`;
+  $('b2').style.width = `${84 * pNum}%`;
+  $('v3').textContent = `${(4.8 * pNum).toFixed(1)}×`;
+  $('b3').style.width = `${92 * pNum}%`;
+}
+
+const stage = $('stage');
+function fit() { const s = Math.min(innerWidth / 960, innerHeight / 540); stage.style.transform = `scale(${s})`; }
+addEventListener('resize', fit); fit();
+const q = new URLSearchParams(location.search);
+let playing = !q.has('t'), t0 = performance.now(), offset = 0;
+addEventListener('message', e => {
+  if (e.data === 'pause' && playing) { playing = false; offset += (performance.now() - t0) / 1000; }
+  if (e.data === 'play' && !playing) { playing = true; t0 = performance.now(); loop(); }
+});
+function loop() { if (!playing) return; render((offset + (performance.now() - t0) / 1000) % CYCLE); requestAnimationFrame(loop); }
+if (q.has('t')) render(+q.get('t') % CYCLE); else loop();
+</script>
+</body>
+</html>

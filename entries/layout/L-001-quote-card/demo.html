@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L-001 金句卡 · 样片</title>
+<style>
+  html,body{margin:0;height:100%;background:#111;overflow:hidden}
+  #wrap{position:fixed;inset:0;display:grid;place-items:center}
+  #stage{position:relative;width:960px;height:540px;transform-origin:center;overflow:hidden;
+         background:#FAF9F6;color:#1D1D1F;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif}
+  .frame{position:absolute;inset:52px 72px;border:1px solid #E5E3DC;border-radius:20px;background:#FFF;
+         padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;
+         box-shadow:0 12px 36px rgba(0,0,0,.04)}
+  .top{display:flex;justify-content:space-between;align-items:center;font:600 13px/1 ui-monospace,Menlo,monospace;color:#8E8C84}
+  .qmark{font-family:Georgia,serif;font-size:88px;line-height:.6;color:#D8D5CC;margin-top:8px}
+  .quote{font-size:40px;font-weight:700;line-height:1.42;letter-spacing:-.01em;margin:8px 0 0;color:#1D1D1F}
+  .hi{background:linear-gradient(transparent 58%,#FDE68A 58%);padding:0 4px}
+  .foot{border-top:1px solid #ECEAE3;padding-top:18px;display:flex;justify-content:space-between;align-items:center;color:#6E6C66;font-size:15px}
+  .foot b{color:#1D1D1F}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="frame" id="frame">
+    <div class="top"><span>KEY INSIGHT · L-001</span><span>01 / 04</span></div>
+    <div>
+      <div class="qmark" id="qm">“</div>
+      <div class="quote" id="quote">工作流只能解决前 40%，<br>真正拉开差距的是<span class="hi">审美与认知</span>。</div>
+    </div>
+    <div class="foot" id="foot">
+      <span><b>核心观点</b> · 视觉参考图鉴方法论</span>
+      <span>LAYOUT / QUOTE CARD</span>
+    </div>
+  </div>
+</div></div>
+<script>
+const CYCLE = 4.4;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const outCubic = p => 1 - Math.pow(1 - p, 3);
+const inOutCubic = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const $ = id => document.getElementById(id);
+
+function render(t) {
+  const pOut = inOutCubic(seg(t, 3.65, 4.25));
+  const vis = 1 - pOut;
+  const pCard = outCubic(seg(t, 0.1, 0.65));
+  const pQuote = outCubic(seg(t, 0.35, 1.0));
+  const pFoot = outCubic(seg(t, 0.7, 1.25));
+
+  $('frame').style.opacity = pCard * vis;
+  $('frame').style.transform = `scale(${lerp(0.97, 1, pCard)})`;
+  $('quote').style.opacity = pQuote * vis;
+  $('quote').style.transform = `translateY(${lerp(20, 0, pQuote)}px)`;
+  $('foot').style.opacity = pFoot * vis;
+}
+
+const stage = $('stage');
+function fit() { const s = Math.min(innerWidth / 960, innerHeight / 540); stage.style.transform = `scale(${s})`; }
+addEventListener('resize', fit); fit();
+const q = new URLSearchParams(location.search);
+let playing = !q.has('t'), t0 = performance.now(), offset = 0;
+addEventListener('message', e => {
+  if (e.data === 'pause' && playing) { playing = false; offset += (performance.now() - t0) / 1000; }
+  if (e.data === 'play' && !playing) { playing = true; t0 = performance.now(); loop(); }
+});
+function loop() { if (!playing) return; render((offset + (performance.now() - t0) / 1000) % CYCLE); requestAnimationFrame(loop); }
+if (q.has('t')) render(+q.get('t') % CYCLE); else loop();
+</script>
+</body>
+</html>
