@@ -2,16 +2,30 @@
  "title": "我的视觉图鉴",
  "owner": "aisomorph",
  "site_url": "https://aisomorph.github.io/visual-atlas/",
- "updated": "2026-12-20T07:47:32.290Z",
+ "updated": "2026-12-20T08:06:41.583Z",
  "how_to_use": "每条素材有唯一编号：S-=风格(外观) M-=动效(动作骨架) L-=版式(布局) MP-=Motion Prompt 导入。风格只管颜色/字体/质感，动效只管位置/时间/缓动，两者可自由组合。config 为可直接复用的参数，demo 为可运行的复刻样片（路径相对于 site_url）。",
  "counts": {
-  "total": 274,
-  "style": 51,
-  "motion": 197,
-  "layout": 26,
-  "mine": 10
+  "total": 288,
+  "style": 53,
+  "motion": 200,
+  "layout": 35,
+  "mine": 6
  },
  "collections": [
+  {
+   "id": "devices-css",
+   "title": "Devices.css 纯 CSS 真机外框",
+   "license": "MIT © Yan Zhu (@picturepan2)",
+   "url": "https://github.com/picturepan2/devices.css",
+   "count": 6
+  },
+  {
+   "id": "framework7-ios",
+   "title": "Framework7 原版 iOS 组件",
+   "license": "MIT © Vladimir Kharlampidi (framework7io/framework7 v9.4.0)",
+   "url": "https://github.com/framework7io/framework7",
+   "count": 12
+  },
   {
    "id": "motion-prompt",
    "title": "Motion Prompt 动效名称库",
@@ -282,216 +296,6 @@
    "collection": "mine"
   },
   {
-   "id": "M-003",
-   "type": "motion",
-   "name": {
-    "zh": "iOS 储存空间已满弹窗",
-    "en": "iOS Storage Almost Full Alert"
-   },
-   "category": "iOS 原生交互",
-   "tags": [
-    "ios",
-    "iphone",
-    "alert",
-    "storage",
-    "hook",
-    "popup",
-    "内存已满",
-    "痛点钩子",
-    "系统弹窗"
-   ],
-   "scenes": [
-    "3秒痛点开头",
-    "手机U盘营销",
-    "存储焦虑共鸣"
-   ],
-   "reuse": "A",
-   "summary": "复刻 iPhone 最让人焦虑的「储存空间几乎已满」系统毛玻璃弹窗：背景渐暗虚化，弹窗以 1.15→1.0 原生弹性砸入并轻微震动提醒。",
-   "ask": "请用 M-003 iOS 储存空间已满弹窗做 3 秒开头钩子：弹窗以 iOS 原生 spring 从 1.15 倍缩回 1.0，配合 0.25s 轻震动和右侧「设置」按钮点击高亮。",
-   "prompt": "iOS native system alert animation (M-003 Storage Almost Full): Dim background photo grid with dark scrim (0→0.42 opacity), pop in authentic Apple frosted-glass Alert dialog (14px radius, 0.5px dividers) using iOS spring scale 1.16→1.0 over 0.32s, trigger subtle horizontal warning shake at t=1.2s, highlight tap press on bold blue 'Settings' button before dismissing.",
-   "config": {
-    "duration_s": 4.4,
-    "easing": "iOS Spring（scale 1.16→1.0，无回弹过冲） + 正弦衰减震动",
-    "rhythm": "0.5s 相册停顿 → 0.32s 弹窗原生弹出 → 1.3s 停顿+轻微震动提醒 → 0.35s 点击按钮反馈 → 0.45s 淡出",
-    "keyframes": [
-     {
-      "t": 0.45,
-      "what": "背景遮罩渐暗至 42%，弹窗从 scale 1.16 弹性落至 1.0"
-     },
-     {
-      "t": 1.35,
-      "what": "弹窗轻微左右震动（±4px 衰减）强化焦虑感"
-     },
-     {
-      "t": 2.65,
-      "what": "「设置」按钮出现灰色按压高亮态"
-     },
-     {
-      "t": 3.65,
-      "what": "弹窗缩小淡出，循环重置"
-     }
-    ],
-    "spec": [
-     "iOS 原生 Alert 不是从小到大，而是从 1.15–1.18 快速收拢到 1.0（同时 opacity 0→1）",
-     "弹窗宽度 270pt（放大演示时按等比放大），圆角 14px，底部双按钮用 0.5px 细线分隔",
-     "右侧主按钮「设置」加粗 #007AFF，按压态背景变为 rgba(0,0,0,0.08)"
-    ]
-   },
-   "demo": "entries/motion/M-003-ios-storage-alert/demo.html",
-   "refs": [],
-   "source": {
-    "platform": "iOS 原生交互复刻",
-    "title": "KHYP 手机 U 盘痛点钩子动效",
-    "url": "",
-    "author": "aisomorph",
-    "captured": "2026-12-20",
-    "license": "个人视觉图鉴自建"
-   },
-   "notes": "手机 U 盘和存储类视频最强的 3 秒痛点钩子，文案里的容量数字可按剧本自由替换。",
-   "created": "2026-12-20",
-   "path": "entries/motion/M-003-ios-storage-alert/",
-   "collection": "mine"
-  },
-  {
-   "id": "M-004",
-   "type": "motion",
-   "name": {
-    "zh": "iPhone 储存空间释放条",
-    "en": "iOS Storage Bar Cleanup"
-   },
-   "category": "iOS 原生交互",
-   "tags": [
-    "ios",
-    "iphone",
-    "storage",
-    "bar-chart",
-    "cleanup",
-    "usb",
-    "储存空间",
-    "释放内存",
-    "手机U盘"
-   ],
-   "scenes": [
-    "痛点转解决方案",
-    "产品卖点演示",
-    "前后对比"
-   ],
-   "reuse": "A",
-   "summary": "复刻 iPhone「设置 → iPhone 储存空间」彩色分段进度条：照片区从爆满 126.4 GB 一键导出到 U 盘，红色段丝滑收缩并弹出绿色释放提示。",
-   "ask": "请用 M-004 iPhone 储存空间释放条动效展示导出效果：储存条从 126.4GB/128GB 爆红状态，1.6 秒内把照片红色段平滑缩减并释放 80GB 空间。",
-   "prompt": "iOS Settings > iPhone Storage segmented bar animation (M-004): Pure white rounded iOS card on #F2F2F7 background with multi-color storage bar (Photos #FF3B30, Apps #FF9500, Messages #34C759, System #AEAEB2). Start near-full at 126.4 GB / 128 GB, then animate Photos segment shrinking smoothly over 1.5s (easeInOutCubic) as files export to external USB drive, updating tabular GB readout to 46.4 GB and popping a green '+80 GB freed' badge.",
-   "config": {
-    "duration_s": 5.2,
-    "easing": "inOutCubic（彩色条收缩与数值同步递减） + outBack（释放成功徽章弹出）",
-    "rhythm": "1.1s 爆红满载态 → 1.6s 照片红条收缩+数字递减 → 0.35s 绿色释放徽章弹出 → 1.6s 停顿展示 → 0.55s 重置",
-    "keyframes": [
-     {
-      "t": 0,
-      "what": "满载状态：已用 126.4 GB / 128 GB，照片红色占比 68%"
-     },
-     {
-      "t": 1.1,
-      "what": "触发「导出至 KHYP 手机 U 盘」，红条宽度与 GB 读数同步平滑下降"
-     },
-     {
-      "t": 2.7,
-      "what": "降至 46.4 GB / 128 GB，右上角弹出绿色「已释放 80.0 GB」胶囊"
-     }
-    ],
-    "spec": [
-     "分段颜色严格按 iOS 原生：照片 #FF3B30、App #FF9500、信息 #34C759、系统 #AEAEB2、剩余 #E5E5EA",
-     "数字采用 tabular-nums，与红条宽度共用同一个进度值 p，绝不脱节",
-     "导出按钮在 t=1.1s 切换为进行中/完成态，强化因果反馈"
-    ]
-   },
-   "demo": "entries/motion/M-004-ios-storage-release/demo.html",
-   "refs": [],
-   "source": {
-    "platform": "iOS 原生交互复刻",
-    "title": "KHYP 手机 U 盘核心卖点演示动效",
-    "url": "",
-    "author": "aisomorph",
-    "captured": "2026-12-20",
-    "license": "个人视觉图鉴自建"
-   },
-   "notes": "直观展示「不用删照片，插上 U 盘就能释放几十 G 空间」，最适合接在 M-003 痛点弹窗后面。",
-   "created": "2026-12-20",
-   "path": "entries/motion/M-004-ios-storage-release/",
-   "collection": "mine"
-  },
-  {
-   "id": "M-005",
-   "type": "motion",
-   "name": {
-    "zh": "灵动岛识别与容量读写",
-    "en": "Dynamic Island USB & Capacity Compare"
-   },
-   "category": "iOS 原生交互",
-   "tags": [
-    "ios",
-    "dynamic-island",
-    "usb",
-    "compare",
-    "capacity",
-    "灵动岛",
-    "真实容量",
-    "虚标对比",
-    "吐槽视频"
-   ],
-   "scenes": [
-    "产品接入演示",
-    "真假容量对比",
-    "吐槽脱口秀",
-    "卖点实测"
-   ],
-   "reuse": "A",
-   "summary": "顶部 iOS 灵动岛弹性展开提示「已接入手机 U 盘」，下方左右同步演练「真实容量满速写入」vs「低价扩容盘写入溢出报错」。",
-   "ask": "请用 M-005 灵动岛识别与容量读写动效：顶部灵动岛 0.45 秒弹开显示接入成功，下方双栏对比真实容量正常写入与虚标盘 16G 溢出报错。",
-   "prompt": "iOS Dynamic Island expansion + side-by-side storage write test animation (M-005): Top black pill morphs smoothly into expanded Dynamic Island banner ('External USB Connected · KHYP') with spring overshoot. Below, split comparison cards animate file write progress simultaneously: Left (Genuine Capacity) smoothly writes 128 GB to 100% green verified; Right (Fake Expanded Drive) stalls at 16 GB and flashes red 'Write Failed / Corrupted' warning.",
-   "config": {
-    "duration_s": 5.4,
-    "easing": "outBack（灵动岛弹性展开） + linear/outCubic（读写进度条）",
-    "rhythm": "0.3s 灵动岛展开 → 0.8s 双栏读写同时启动 → 1.9s 右侧虚标盘在 16GB 卡死爆红 → 3.4s 左侧真实容量满载变绿 → 1.4s 停顿对比",
-    "keyframes": [
-     {
-      "t": 0.25,
-      "what": "顶部黑色胶囊从 126×34 弹性展开为 420×58 灵动岛提示条"
-     },
-     {
-      "t": 0.85,
-      "what": "左右两张读写测试卡片同时启动进度条"
-     },
-     {
-      "t": 1.85,
-      "what": "右侧虚标扩容盘写到 16.0 GB 时突然卡死并变红告警「文件已损坏」"
-     },
-     {
-      "t": 3.3,
-      "what": "左侧 KHYP 真实容量平稳写满 128 GB，亮起绿色「实测无虚标 ✓」"
-     }
-    ],
-    "spec": [
-     "灵动岛形变必须保持纯黑 #000000、圆角胶囊，展开用轻微 outBack 体现苹果灵动岛弹性",
-     "右侧卡死瞬间配合一次 0.2s 红色轻震动，形成强烈喜剧/吐槽反差",
-     "既可直接做「真假容量吐槽视频」，也可只保留左侧单栏做产品接入演示"
-    ]
-   },
-   "demo": "entries/motion/M-005-ios-island-transfer/demo.html",
-   "refs": [],
-   "source": {
-    "platform": "iOS 原生交互复刻",
-    "title": "KHYP 真实容量 vs 虚标扩容对比动效",
-    "url": "",
-    "author": "aisomorph",
-    "captured": "2026-12-20",
-    "license": "个人视觉图鉴自建"
-   },
-   "notes": "专门适配你的「吐槽低价 1TB 扩容虚标盘」与「KHYP 真实容量手机 U 盘」两个高频选题。",
-   "created": "2026-12-20",
-   "path": "entries/motion/M-005-ios-island-transfer/",
-   "collection": "mine"
-  },
-  {
    "id": "S-001",
    "type": "style",
    "name": {
@@ -660,100 +464,768 @@
    "collection": "mine"
   },
   {
-   "id": "S-003",
-   "type": "style",
+   "id": "DEV-01",
+   "type": "layout",
    "name": {
-    "zh": "iOS 原生毛玻璃",
-    "en": "iOS Native HIG Glass"
+    "zh": "iPhone X 纯 CSS 真机外框",
+    "en": "iPhone X Frame (devices.css)"
    },
-   "category": "系统界面",
+   "category": "Devices.css · Apple 真机外框",
    "tags": [
-    "ios",
     "iphone",
-    "apple",
-    "hig",
-    "glass",
-    "mobile",
-    "ui",
-    "苹果",
-    "原生界面",
-    "毛玻璃"
+    "ios",
+    "mockup",
+    "device-frame",
+    "css",
+    "真机外框",
+    "手机框"
    ],
    "scenes": [
-    "数码测评",
-    "手机配件营销",
-    "痛点开场",
-    "功能演示",
-    "吐槽科普"
+    "套真机录屏",
+    "产品演示",
+    "功能展示"
    ],
    "reuse": "A",
-   "summary": "严格遵循 Apple HIG 的 iOS 原生系统风格：#F2F2F7 浅灰底、纯白圆角分组卡片、0.5px 细分割线、毛玻璃导航与系统红蓝绿语义色。",
-   "ask": "请用 S-003 iOS 原生毛玻璃风格包装这段手机功能演示：系统灰底 #F2F2F7、纯白分组卡片、SF Pro 字体、系统蓝 #007AFF 与警告红 #FF3B30。",
-   "prompt": "Authentic Apple iOS Human Interface Guidelines (HIG) UI aesthetic: system grouped background #F2F2F7, pure white rounded inset grouped cards (14px radius) with 0.5px hairline separators (#C6C6C8), frosted translucent glass overlays (backdrop-filter blur 20px), SF Pro typography, semantic iOS Blue (#007AFF), Red (#FF3B30), Green (#34C759), clean Dynamic Island header, crisp minimalist mobile hardware feel.",
+   "summary": "来自 GitHub 开源库 picturepan2/devices.css 的原版纯 CSS iPhone 外框，直接把你的真实 iPhone 录屏或网页画面放进 .device-screen 即可。",
+   "ask": "请使用 DEV-01（picturepan2/devices.css 的 .device-iphone-x）真机外框包裹我提供的真实手机录屏画面。",
+   "prompt": "Wrap the real mobile screen recording/UI inside picturepan2/devices.css pure CSS frame: <div class=\"device device-iphone-x\"><div class=\"device-frame\"><video class=\"device-screen\" .../></div><div class=\"device-stripe\"></div><div class=\"device-header\"></div><div class=\"device-sensors\"></div><div class=\"device-btns\"></div><div class=\"device-power\"></div></div>.",
    "config": {
-    "palette": [
-     {
-      "role": "系统灰底",
-      "hex": "#F2F2F7"
-     },
-     {
-      "role": "卡片纯白",
-      "hex": "#FFFFFF"
-     },
-     {
-      "role": "主文字",
-      "hex": "#000000"
-     },
-     {
-      "role": "次文字",
-      "hex": "#8E8E93"
-     },
-     {
-      "role": "系统蓝",
-      "hex": "#007AFF"
-     },
-     {
-      "role": "警告红",
-      "hex": "#FF3B30"
-     },
-     {
-      "role": "安全绿",
-      "hex": "#34C759"
-     }
+    "css": "vendor/devices-css/devices.min.css",
+    "class": "device device-iphone-x",
+    "variants": [
+     "默认深空灰"
     ],
-    "fonts": {
-     "title": "-apple-system, BlinkMacSystemFont, SF Pro Display, PingFang SC, sans-serif",
-     "body": "-apple-system, BlinkMacSystemFont, SF Pro Text, PingFang SC, sans-serif",
-     "notes": "大标题 28-34px Bold，列表项 17px Regular，辅助说明 13px #8E8E93，数字用 tabular-nums"
-    },
-    "texture": "0.5px 极细分割线 + 毛玻璃高斯模糊（blur 20px） + 柔和轻阴影",
-    "lighting": "柔和明亮漫反射，无重阴影和霓虹发光",
-    "shapes": "分组卡片 14px 圆角、系统弹窗 14px 圆角、灵动岛胶囊、29px 高系统开关",
-    "background": "浅灰系统底色 #F2F2F7，卡片统一纯白 #FFFFFF",
-    "do": [
-     "严格用系统语义色（蓝=操作、红=告警、绿=安全/开启）",
-     "列表左侧留 icon，右侧放灰字数值与 > 箭头",
-     "保持足够留白与对齐"
-    ],
-    "dont": [
-     "不要用粗边框或深黑硬投影",
-     "不要混入安卓风格或花哨渐变字"
+    "notes": "零图片依赖，原版 MIT CSS，适合在 HTML 视频动画中套真实录屏"
+   },
+   "demo": "vendor/devices-css/viewer.html?d=iphone-x",
+   "source": {
+    "platform": "GitHub",
+    "title": "picturepan2/devices.css",
+    "url": "https://github.com/picturepan2/devices.css",
+    "author": "Yan Zhu (@picturepan2)",
+    "license": "MIT"
+   },
+   "collection": "devices-css",
+   "created": "2026-12-20"
+  },
+  {
+   "id": "DEV-02",
+   "type": "layout",
+   "name": {
+    "zh": "iPhone 8 银色纯 CSS 外框",
+    "en": "iPhone 8 Silver (devices.css)"
+   },
+   "category": "Devices.css · Apple 真机外框",
+   "tags": [
+    "iphone",
+    "ios",
+    "mockup",
+    "device-frame",
+    "css",
+    "银色",
+    "手机框"
+   ],
+   "scenes": [
+    "套真机录屏",
+    "经典机型对比"
+   ],
+   "reuse": "A",
+   "summary": "来自 picturepan2/devices.css 原版的银色 iPhone 8 纯 CSS 外框（含 Home 键），零图片依赖。",
+   "ask": "请使用 DEV-02（.device-iphone-8.device-silver）纯 CSS 真机外框包裹真实手机画面。",
+   "prompt": "Use picturepan2/devices.css .device-iphone-8.device-silver pure CSS frame around the real screen content.",
+   "config": {
+    "css": "vendor/devices-css/devices.min.css",
+    "class": "device device-iphone-8 device-silver",
+    "variants": [
+     "device-silver",
+     "device-gold",
+     "device-spacegray"
     ]
    },
-   "demo": "entries/style/S-003-ios-hig/demo.html",
-   "refs": [],
+   "demo": "vendor/devices-css/viewer.html?d=iphone-8",
    "source": {
-    "platform": "Apple HIG / Framework7 参考",
-    "title": "iOS 原生界面风格规范",
-    "url": "https://github.com/framework7io/framework7",
-    "author": "aisomorph",
-    "captured": "2026-12-20",
-    "license": "个人视觉图鉴自建"
+    "platform": "GitHub",
+    "title": "picturepan2/devices.css",
+    "url": "https://github.com/picturepan2/devices.css",
+    "author": "Yan Zhu (@picturepan2)",
+    "license": "MIT"
    },
-   "notes": "KHYP 手机 U 盘营销视频与数码类短视频的核心视觉皮肤，可直接搭配 M-003 / M-004 / M-005 使用。",
-   "created": "2026-12-20",
-   "path": "entries/style/S-003-ios-hig/",
-   "collection": "mine"
+   "collection": "devices-css",
+   "created": "2026-12-20"
+  },
+  {
+   "id": "DEV-03",
+   "type": "layout",
+   "name": {
+    "zh": "iPhone 8 金色纯 CSS 外框",
+    "en": "iPhone 8 Gold (devices.css)"
+   },
+   "category": "Devices.css · Apple 真机外框",
+   "tags": [
+    "iphone",
+    "ios",
+    "mockup",
+    "device-frame",
+    "css",
+    "金色",
+    "手机框"
+   ],
+   "scenes": [
+    "套真机录屏",
+    "亮色画面展示"
+   ],
+   "reuse": "A",
+   "summary": "来自 picturepan2/devices.css 原版的金色 iPhone 8 纯 CSS 外框。",
+   "ask": "请使用 DEV-03（.device-iphone-8.device-gold）纯 CSS 外框展示手机界面。",
+   "prompt": "Use picturepan2/devices.css .device-iphone-8.device-gold pure CSS frame around the real screen content.",
+   "config": {
+    "css": "vendor/devices-css/devices.min.css",
+    "class": "device device-iphone-8 device-gold"
+   },
+   "demo": "vendor/devices-css/viewer.html?d=iphone-8-gold",
+   "source": {
+    "platform": "GitHub",
+    "title": "picturepan2/devices.css",
+    "url": "https://github.com/picturepan2/devices.css",
+    "author": "Yan Zhu (@picturepan2)",
+    "license": "MIT"
+   },
+   "collection": "devices-css",
+   "created": "2026-12-20"
+  },
+  {
+   "id": "DEV-04",
+   "type": "layout",
+   "name": {
+    "zh": "iPad Pro 纯 CSS 外框",
+    "en": "iPad Pro Frame (devices.css)"
+   },
+   "category": "Devices.css · Apple 真机外框",
+   "tags": [
+    "ipad",
+    "ipados",
+    "tablet",
+    "mockup",
+    "device-frame",
+    "css",
+    "平板框"
+   ],
+   "scenes": [
+    "平板演示",
+    "三合一U盘多设备展示"
+   ],
+   "reuse": "A",
+   "summary": "来自 picturepan2/devices.css 原版的 iPad Pro 纯 CSS 外框，适合演示手机 U 盘 / 移动硬盘跨平板使用场景。",
+   "ask": "请使用 DEV-04（.device-ipad-pro）纯 CSS 外框展示平板端文件读取画面。",
+   "prompt": "Use picturepan2/devices.css .device-ipad-pro.device-spacegray pure CSS frame around the iPad screen recording.",
+   "config": {
+    "css": "vendor/devices-css/devices.min.css",
+    "class": "device device-ipad-pro device-spacegray",
+    "variants": [
+     "device-silver",
+     "device-gold",
+     "device-rosegold",
+     "device-spacegray"
+    ]
+   },
+   "demo": "vendor/devices-css/viewer.html?d=ipad-pro",
+   "source": {
+    "platform": "GitHub",
+    "title": "picturepan2/devices.css",
+    "url": "https://github.com/picturepan2/devices.css",
+    "author": "Yan Zhu (@picturepan2)",
+    "license": "MIT"
+   },
+   "collection": "devices-css",
+   "created": "2026-12-20"
+  },
+  {
+   "id": "DEV-05",
+   "type": "layout",
+   "name": {
+    "zh": "MacBook Pro 纯 CSS 外框",
+    "en": "MacBook Pro Frame (devices.css)"
+   },
+   "category": "Devices.css · Apple 真机外框",
+   "tags": [
+    "macbook",
+    "macos",
+    "laptop",
+    "mockup",
+    "device-frame",
+    "css",
+    "电脑框"
+   ],
+   "scenes": [
+    "电脑端演示",
+    "三合一U盘跨设备传输"
+   ],
+   "reuse": "A",
+   "summary": "来自 picturepan2/devices.css 原版的 MacBook Pro 纯 CSS 外框，适合展示 U 盘插电脑测速或导资料画面。",
+   "ask": "请使用 DEV-05（.device-macbook-pro）纯 CSS 电脑外框展示电脑端实测录屏。",
+   "prompt": "Use picturepan2/devices.css .device-macbook-pro.device-spacegray pure CSS laptop frame around the desktop screen recording.",
+   "config": {
+    "css": "vendor/devices-css/devices.min.css",
+    "class": "device device-macbook-pro device-spacegray"
+   },
+   "demo": "vendor/devices-css/viewer.html?d=macbook-pro",
+   "source": {
+    "platform": "GitHub",
+    "title": "picturepan2/devices.css",
+    "url": "https://github.com/picturepan2/devices.css",
+    "author": "Yan Zhu (@picturepan2)",
+    "license": "MIT"
+   },
+   "collection": "devices-css",
+   "created": "2026-12-20"
+  },
+  {
+   "id": "DEV-06",
+   "type": "layout",
+   "name": {
+    "zh": "Apple Watch 纯 CSS 外框",
+    "en": "Apple Watch Frame (devices.css)"
+   },
+   "category": "Devices.css · Apple 真机外框",
+   "tags": [
+    "apple-watch",
+    "watchos",
+    "mockup",
+    "device-frame",
+    "css",
+    "手表框"
+   ],
+   "scenes": [
+    "苹果生态展示",
+    "短提醒演示"
+   ],
+   "reuse": "B",
+   "summary": "来自 picturepan2/devices.css 原版的 Apple Watch 纯 CSS 外框。",
+   "ask": "请使用 DEV-06（.device-apple-watch）纯 CSS 手表外框展示短提醒画面。",
+   "prompt": "Use picturepan2/devices.css .device-apple-watch pure CSS frame.",
+   "config": {
+    "css": "vendor/devices-css/devices.min.css",
+    "class": "device device-apple-watch"
+   },
+   "demo": "vendor/devices-css/viewer.html?d=apple-watch",
+   "source": {
+    "platform": "GitHub",
+    "title": "picturepan2/devices.css",
+    "url": "https://github.com/picturepan2/devices.css",
+    "author": "Yan Zhu (@picturepan2)",
+    "license": "MIT"
+   },
+   "collection": "devices-css",
+   "created": "2026-12-20"
+  },
+  {
+   "id": "F7-01",
+   "type": "layout",
+   "name": {
+    "zh": "iOS 大标题导航栏与分组列表",
+    "en": "Navbar Large & Inset Grouped List"
+   },
+   "category": "Framework7 · iOS 原生组件",
+   "tags": [
+    "ios",
+    "framework7",
+    "navbar",
+    "settings",
+    "list",
+    "苹果设置",
+    "分组列表"
+   ],
+   "scenes": [
+    "iPhone设置演示",
+    "菜单选项展示"
+   ],
+   "reuse": "A",
+   "summary": "Framework7 v9.4.0 原版 iOS 大标题导航栏（.navbar-large）+ 圆角分组列表（.list-strong.list-inset），1:1 遵循 Apple HIG。",
+   "ask": "请使用 F7-01（Framework7 原版 iOS 导航栏与分组列表）渲染真实的 iOS 设置类界面，文字严格按真实系统选项填写。",
+   "prompt": "Use official Framework7 v9.4.0 iOS theme (.ios .navbar-large + .list.list-strong.list-inset.list-dividers-ios) from vendor/framework7/framework7-bundle.min.css.",
+   "config": {
+    "css": "vendor/framework7/framework7-bundle.min.css",
+    "classes": [
+     "navbar navbar-large",
+     "list list-strong list-inset list-dividers-ios"
+    ]
+   },
+   "demo": "vendor/framework7/viewer.html?c=navbar-list",
+   "source": {
+    "platform": "GitHub",
+    "title": "framework7io/framework7 v9.4.0",
+    "url": "https://github.com/framework7io/framework7",
+    "author": "Vladimir Kharlampidi",
+    "license": "MIT"
+   },
+   "collection": "framework7-ios",
+   "created": "2026-12-20"
+  },
+  {
+   "id": "F7-02",
+   "type": "motion",
+   "name": {
+    "zh": "iOS 原生系统弹窗 Alert",
+    "en": "iOS Dialog Alert (Framework7)"
+   },
+   "category": "Framework7 · iOS 原生组件",
+   "tags": [
+    "ios",
+    "framework7",
+    "dialog",
+    "alert",
+    "popup",
+    "系统弹窗"
+   ],
+   "scenes": [
+    "系统提示",
+    "确认弹窗",
+    "痛点提醒"
+   ],
+   "reuse": "A",
+   "summary": "Framework7 v9.4.0 原版 iOS 系统 Alert 弹窗（.dialog.dialog-buttons-2），原生毛玻璃底与双按钮分割线。",
+   "ask": "请使用 F7-02（Framework7 原版 iOS Dialog Alert）呈现真实存在的 iOS 系统提示弹窗。",
+   "prompt": "Use official Framework7 v9.4.0 iOS Dialog Alert (.dialog-backdrop + .dialog.dialog-buttons-2) from vendor/framework7/framework7-bundle.min.css.",
+   "config": {
+    "css": "vendor/framework7/framework7-bundle.min.css",
+    "classes": [
+     "dialog-backdrop",
+     "dialog dialog-buttons-2"
+    ]
+   },
+   "demo": "vendor/framework7/viewer.html?c=dialog-alert",
+   "source": {
+    "platform": "GitHub",
+    "title": "framework7io/framework7 v9.4.0",
+    "url": "https://github.com/framework7io/framework7",
+    "author": "Vladimir Kharlampidi",
+    "license": "MIT"
+   },
+   "collection": "framework7-ios",
+   "created": "2026-12-20"
+  },
+  {
+   "id": "F7-03",
+   "type": "motion",
+   "name": {
+    "zh": "iOS 底部操作表 Action Sheet",
+    "en": "iOS Action Sheet (Framework7)"
+   },
+   "category": "Framework7 · iOS 原生组件",
+   "tags": [
+    "ios",
+    "framework7",
+    "action-sheet",
+    "menu",
+    "底部菜单",
+    "存储到文件"
+   ],
+   "scenes": [
+    "导出操作演示",
+    "分享菜单",
+    "文件操作"
+   ],
+   "reuse": "A",
+   "summary": "Framework7 v9.4.0 原版 iOS 底部弹出操作菜单（.actions-modal），真实 iPhone「存储到文件」等操作均使用此原生交互。",
+   "ask": "请使用 F7-03（Framework7 原版 iOS Action Sheet）演示底部弹出菜单选项。",
+   "prompt": "Use official Framework7 v9.4.0 iOS Action Sheet (.actions-modal + .actions-group + .actions-button) from vendor/framework7/framework7-bundle.min.css.",
+   "config": {
+    "css": "vendor/framework7/framework7-bundle.min.css",
+    "classes": [
+     "actions-modal",
+     "actions-group",
+     "actions-button"
+    ]
+   },
+   "demo": "vendor/framework7/viewer.html?c=actions",
+   "source": {
+    "platform": "GitHub",
+    "title": "framework7io/framework7 v9.4.0",
+    "url": "https://github.com/framework7io/framework7",
+    "author": "Vladimir Kharlampidi",
+    "license": "MIT"
+   },
+   "collection": "framework7-ios",
+   "created": "2026-12-20"
+  },
+  {
+   "id": "F7-04",
+   "type": "motion",
+   "name": {
+    "zh": "iOS 底部抽屉 Sheet Modal",
+    "en": "iOS Sheet Modal (Framework7)"
+   },
+   "category": "Framework7 · iOS 原生组件",
+   "tags": [
+    "ios",
+    "framework7",
+    "sheet",
+    "drawer",
+    "modal",
+    "底部抽屉"
+   ],
+   "scenes": [
+    "详情展开",
+    "参数说明",
+    "分享面板"
+   ],
+   "reuse": "A",
+   "summary": "Framework7 v9.4.0 原版 iOS 底部抽屉面板（.sheet-modal），带顶部工具栏与关闭按钮。",
+   "ask": "请使用 F7-04（Framework7 原版 iOS Sheet Modal）从底部拉起说明面板。",
+   "prompt": "Use official Framework7 v9.4.0 iOS Sheet Modal (.sheet-modal) from vendor/framework7/framework7-bundle.min.css.",
+   "config": {
+    "css": "vendor/framework7/framework7-bundle.min.css",
+    "classes": [
+     "sheet-modal",
+     "toolbar",
+     "sheet-modal-inner"
+    ]
+   },
+   "demo": "vendor/framework7/viewer.html?c=sheet",
+   "source": {
+    "platform": "GitHub",
+    "title": "framework7io/framework7 v9.4.0",
+    "url": "https://github.com/framework7io/framework7",
+    "author": "Vladimir Kharlampidi",
+    "license": "MIT"
+   },
+   "collection": "framework7-ios",
+   "created": "2026-12-20"
+  },
+  {
+   "id": "F7-05",
+   "type": "motion",
+   "name": {
+    "zh": "iOS 顶部系统通知条 Notification",
+    "en": "iOS Notification Banner (Framework7)"
+   },
+   "category": "Framework7 · iOS 原生组件",
+   "tags": [
+    "ios",
+    "framework7",
+    "notification",
+    "banner",
+    "通知横幅",
+    "消息提醒"
+   ],
+   "scenes": [
+    "消息弹窗",
+    "提醒开场"
+   ],
+   "reuse": "A",
+   "summary": "Framework7 v9.4.0 原版 iOS 顶部毛玻璃通知横幅（.notification）。",
+   "ask": "请使用 F7-05（Framework7 原版 iOS Notification）从顶部滑下系统消息通知。",
+   "prompt": "Use official Framework7 v9.4.0 iOS Notification (.notification) from vendor/framework7/framework7-bundle.min.css.",
+   "config": {
+    "css": "vendor/framework7/framework7-bundle.min.css",
+    "classes": [
+     "notification",
+     "notification-header",
+     "notification-content"
+    ]
+   },
+   "demo": "vendor/framework7/viewer.html?c=notification",
+   "source": {
+    "platform": "GitHub",
+    "title": "framework7io/framework7 v9.4.0",
+    "url": "https://github.com/framework7io/framework7",
+    "author": "Vladimir Kharlampidi",
+    "license": "MIT"
+   },
+   "collection": "framework7-ios",
+   "created": "2026-12-20"
+  },
+  {
+   "id": "F7-06",
+   "type": "style",
+   "name": {
+    "zh": "iOS 原生开关 Toggle",
+    "en": "iOS Toggle Switches (Framework7)"
+   },
+   "category": "Framework7 · iOS 原生组件",
+   "tags": [
+    "ios",
+    "framework7",
+    "toggle",
+    "switch",
+    "开关",
+    "设置项"
+   ],
+   "scenes": [
+    "设置开关演示",
+    "功能开启对比"
+   ],
+   "reuse": "A",
+   "summary": "Framework7 v9.4.0 原版 iOS 拨动开关组件（.toggle），支持官方绿、蓝、橙、紫语义色。",
+   "ask": "请使用 F7-06（Framework7 原版 iOS Toggle）展示真实的设置开关项。",
+   "prompt": "Use official Framework7 v9.4.0 iOS Toggle (.toggle + .toggle-icon) from vendor/framework7/framework7-bundle.min.css.",
+   "config": {
+    "css": "vendor/framework7/framework7-bundle.min.css",
+    "classes": [
+     "toggle",
+     "toggle-icon"
+    ]
+   },
+   "demo": "vendor/framework7/viewer.html?c=toggle",
+   "source": {
+    "platform": "GitHub",
+    "title": "framework7io/framework7 v9.4.0",
+    "url": "https://github.com/framework7io/framework7",
+    "author": "Vladimir Kharlampidi",
+    "license": "MIT"
+   },
+   "collection": "framework7-ios",
+   "created": "2026-12-20"
+  },
+  {
+   "id": "F7-07",
+   "type": "style",
+   "name": {
+    "zh": "iOS 分段控制器 Segmented",
+    "en": "iOS Segmented Control (Framework7)"
+   },
+   "category": "Framework7 · iOS 原生组件",
+   "tags": [
+    "ios",
+    "framework7",
+    "segmented",
+    "tabs",
+    "分段切换"
+   ],
+   "scenes": [
+    "多维度对比",
+    "分类切换"
+   ],
+   "reuse": "A",
+   "summary": "Framework7 v9.4.0 原版 iOS 分段控制器（.segmented-strong / .segmented-round），带平滑滑块高亮。",
+   "ask": "请使用 F7-07（Framework7 原版 iOS Segmented Control）做选项切换栏。",
+   "prompt": "Use official Framework7 v9.4.0 iOS Segmented Control (.segmented.segmented-strong) from vendor/framework7/framework7-bundle.min.css.",
+   "config": {
+    "css": "vendor/framework7/framework7-bundle.min.css",
+    "classes": [
+     "segmented segmented-strong",
+     "segmented-highlight"
+    ]
+   },
+   "demo": "vendor/framework7/viewer.html?c=segmented",
+   "source": {
+    "platform": "GitHub",
+    "title": "framework7io/framework7 v9.4.0",
+    "url": "https://github.com/framework7io/framework7",
+    "author": "Vladimir Kharlampidi",
+    "license": "MIT"
+   },
+   "collection": "framework7-ios",
+   "created": "2026-12-20"
+  },
+  {
+   "id": "F7-08",
+   "type": "motion",
+   "name": {
+    "zh": "iOS 原生进度条 Progressbar",
+    "en": "iOS Progressbar (Framework7)"
+   },
+   "category": "Framework7 · iOS 原生组件",
+   "tags": [
+    "ios",
+    "framework7",
+    "progressbar",
+    "loading",
+    "进度条",
+    "传输进度"
+   ],
+   "scenes": [
+    "拷贝进度",
+    "加载过程"
+   ],
+   "reuse": "A",
+   "summary": "Framework7 v9.4.0 原版 iOS 确定进度条（.progressbar）与循环加载条（.progressbar-infinite）。",
+   "ask": "请使用 F7-08（Framework7 原版 iOS Progressbar）展示文件拷贝或加载进度。",
+   "prompt": "Use official Framework7 v9.4.0 iOS Progressbar (.progressbar / .progressbar-infinite) from vendor/framework7/framework7-bundle.min.css.",
+   "config": {
+    "css": "vendor/framework7/framework7-bundle.min.css",
+    "classes": [
+     "progressbar",
+     "progressbar-infinite"
+    ]
+   },
+   "demo": "vendor/framework7/viewer.html?c=progressbar",
+   "source": {
+    "platform": "GitHub",
+    "title": "framework7io/framework7 v9.4.0",
+    "url": "https://github.com/framework7io/framework7",
+    "author": "Vladimir Kharlampidi",
+    "license": "MIT"
+   },
+   "collection": "framework7-ios",
+   "created": "2026-12-20"
+  },
+  {
+   "id": "F7-09",
+   "type": "layout",
+   "name": {
+    "zh": "iOS 原生信息卡片 Card",
+    "en": "iOS Card (Framework7)"
+   },
+   "category": "Framework7 · iOS 原生组件",
+   "tags": [
+    "ios",
+    "framework7",
+    "card",
+    "信息卡片"
+   ],
+   "scenes": [
+    "参数展示",
+    "要点总结"
+   ],
+   "reuse": "A",
+   "summary": "Framework7 v9.4.0 原版 iOS 卡片组件（.card），带标准页眉、内容区与页脚。",
+   "ask": "请使用 F7-09（Framework7 原版 iOS Card）承载一条产品参数或结论卡片。",
+   "prompt": "Use official Framework7 v9.4.0 iOS Card (.card + .card-header + .card-content + .card-footer) from vendor/framework7/framework7-bundle.min.css.",
+   "config": {
+    "css": "vendor/framework7/framework7-bundle.min.css",
+    "classes": [
+     "card",
+     "card-header",
+     "card-content",
+     "card-footer"
+    ]
+   },
+   "demo": "vendor/framework7/viewer.html?c=card",
+   "source": {
+    "platform": "GitHub",
+    "title": "framework7io/framework7 v9.4.0",
+    "url": "https://github.com/framework7io/framework7",
+    "author": "Vladimir Kharlampidi",
+    "license": "MIT"
+   },
+   "collection": "framework7-ios",
+   "created": "2026-12-20"
+  },
+  {
+   "id": "F7-10",
+   "type": "style",
+   "name": {
+    "zh": "iOS 原生搜索栏 Searchbar",
+    "en": "iOS Searchbar (Framework7)"
+   },
+   "category": "Framework7 · iOS 原生组件",
+   "tags": [
+    "ios",
+    "framework7",
+    "searchbar",
+    "files",
+    "搜索栏",
+    "文件App"
+   ],
+   "scenes": [
+    "文件App浏览",
+    "检索演示"
+   ],
+   "reuse": "A",
+   "summary": "Framework7 v9.4.0 原版 iOS 搜索栏（.searchbar）与列表结构，贴近原生「文件」App 浏览页顶部。",
+   "ask": "请使用 F7-10（Framework7 原版 iOS Searchbar）搭建浏览或搜索界面。",
+   "prompt": "Use official Framework7 v9.4.0 iOS Searchbar (.subnavbar + .searchbar) from vendor/framework7/framework7-bundle.min.css.",
+   "config": {
+    "css": "vendor/framework7/framework7-bundle.min.css",
+    "classes": [
+     "subnavbar",
+     "searchbar",
+     "searchbar-input-wrap"
+    ]
+   },
+   "demo": "vendor/framework7/viewer.html?c=searchbar",
+   "source": {
+    "platform": "GitHub",
+    "title": "framework7io/framework7 v9.4.0",
+    "url": "https://github.com/framework7io/framework7",
+    "author": "Vladimir Kharlampidi",
+    "license": "MIT"
+   },
+   "collection": "framework7-ios",
+   "created": "2026-12-20"
+  },
+  {
+   "id": "F7-11",
+   "type": "layout",
+   "name": {
+    "zh": "iOS 底部标签栏 Tabbar",
+    "en": "iOS Tabbar (Framework7)"
+   },
+   "category": "Framework7 · iOS 原生组件",
+   "tags": [
+    "ios",
+    "framework7",
+    "tabbar",
+    "toolbar",
+    "底部导航"
+   ],
+   "scenes": [
+    "App框架",
+    "文件App底部栏"
+   ],
+   "reuse": "A",
+   "summary": "Framework7 v9.4.0 原版 iOS 底部毛玻璃标签栏（.toolbar.tabbar.toolbar-bottom）。",
+   "ask": "请使用 F7-11（Framework7 原版 iOS Tabbar）作为 App 底部导航栏。",
+   "prompt": "Use official Framework7 v9.4.0 iOS Tabbar (.toolbar.tabbar.toolbar-bottom) from vendor/framework7/framework7-bundle.min.css.",
+   "config": {
+    "css": "vendor/framework7/framework7-bundle.min.css",
+    "classes": [
+     "toolbar tabbar toolbar-bottom",
+     "tab-link"
+    ]
+   },
+   "demo": "vendor/framework7/viewer.html?c=tabbar",
+   "source": {
+    "platform": "GitHub",
+    "title": "framework7io/framework7 v9.4.0",
+    "url": "https://github.com/framework7io/framework7",
+    "author": "Vladimir Kharlampidi",
+    "license": "MIT"
+   },
+   "collection": "framework7-ios",
+   "created": "2026-12-20"
+  },
+  {
+   "id": "F7-12",
+   "type": "motion",
+   "name": {
+    "zh": "iOS 底部轻提示 Toast",
+    "en": "iOS Toast (Framework7)"
+   },
+   "category": "Framework7 · iOS 原生组件",
+   "tags": [
+    "ios",
+    "framework7",
+    "toast",
+    "feedback",
+    "轻提示"
+   ],
+   "scenes": [
+    "操作完成反馈",
+    "复制成功提示"
+   ],
+   "reuse": "A",
+   "summary": "Framework7 v9.4.0 原版 iOS 底部深色半透明轻提示（.toast）。",
+   "ask": "请使用 F7-12（Framework7 原版 iOS Toast）显示简短的操作完成反馈。",
+   "prompt": "Use official Framework7 v9.4.0 iOS Toast (.toast.toast-bottom) from vendor/framework7/framework7-bundle.min.css.",
+   "config": {
+    "css": "vendor/framework7/framework7-bundle.min.css",
+    "classes": [
+     "toast toast-bottom",
+     "toast-content"
+    ]
+   },
+   "demo": "vendor/framework7/viewer.html?c=toast",
+   "source": {
+    "platform": "GitHub",
+    "title": "framework7io/framework7 v9.4.0",
+    "url": "https://github.com/framework7io/framework7",
+    "author": "Vladimir Kharlampidi",
+    "license": "MIT"
+   },
+   "collection": "framework7-ios",
+   "created": "2026-12-20"
   },
   {
    "id": "MP-001",

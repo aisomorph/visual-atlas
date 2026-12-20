@@ -306,6 +306,8 @@
     $('#stats').innerHTML = [['总数', c.total], ['⭐ 我收录的', c.mine], ['风格', c.style], ['动效', c.motion], ['版式', c.layout]]
       .map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
     for (const t of ['style', 'motion', 'layout']) $(`#tabs [data-tab=${t}] span`).textContent = c[t];
+    $('#fCollection').innerHTML = '<option value="">全部来源</option><option value="mine">⭐ 我收录的</option>' +
+      (LIB.collections || []).map((col) => `<option value="${esc(col.id)}">${esc(col.title)} (${col.count})</option>`).join('');
     $('#repoLink').textContent = $('#repoLink').href = LIB.site_url ? LIB.site_url.replace(/https:\/\/([^.]+)\.github\.io\/([^/]+)\/?/, 'https://github.com/$1/$2') : '';
     updateComboCount(); bind();
     const id = decodeURIComponent(location.hash.slice(1));

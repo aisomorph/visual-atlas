@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN" class="ios">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Framework7 v9.4.0 原版 iOS 组件</title>
+<link rel="stylesheet" href="framework7-bundle.min.css">
+<style>
+  html,body{margin:0;height:100%;background:#e5e5ea;overflow:hidden}
+  #wrap{position:fixed;inset:0;overflow:hidden}
+  #stage{position:absolute;left:50%;top:50%;width:960px;height:540px;transform-origin:center;overflow:hidden;
+         background:linear-gradient(145deg,#ECECF1 0%,#DFE3EC 100%);display:grid;place-items:center}
+  /* 简洁手机视口框（390x480 展示区域，内部 100% 为 Framework7 原版 iOS DOM 与 CSS） */
+  .f7-shell{width:390px;height:472px;border-radius:32px;overflow:hidden;position:relative;
+            box-shadow:0 20px 54px rgba(0,0,0,.18),0 0 0 8px #1c1c1e;background:#f2f2f7}
+  .f7-shell .page{position:absolute;inset:0}
+  .src-tag{position:absolute;left:22px;bottom:16px;font:600 12px/1 ui-monospace,Menlo,monospace;color:#555;
+           background:rgba(255,255,255,.85);padding:6px 10px;border-radius:8px;border:1px solid rgba(0,0,0,.06)}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="f7-shell" id="shell"></div>
+  <div class="src-tag" id="tag">framework7io/framework7 v9.4.0 (MIT) · iOS Theme</div>
+</div></div>
+<script>
+const DEMOS = {
+  'navbar-list': {
+    label: 'Navbar + Inset Grouped List（导航栏与分组设置列表）',
+    html: `<div class="page">
+      <div class="navbar navbar-large">
+        <div class="navbar-bg"></div>
+        <div class="navbar-inner">
+          <div class="title">设置</div>
+          <div class="title-large"><div class="title-large-text">设置</div></div>
+        </div>
+      </div>
+      <div class="page-content">
+        <div class="block-title">通用分组列表（list-strong list-inset）</div>
+        <div class="list list-strong list-inset list-dividers-ios">
+          <ul>
+            <li><a class="item-link item-content"><div class="item-inner"><div class="item-title">关于本机</div><div class="item-after">iOS</div></div></a></li>
+            <li><a class="item-link item-content"><div class="item-inner"><div class="item-title">软件更新</div><div class="item-after"><span class="badge color-red">1</span></div></div></a></li>
+            <li><a class="item-link item-content"><div class="item-inner"><div class="item-title">隔空投送</div><div class="item-after">仅限联系人</div></div></a></li>
+            <li><a class="item-link item-content"><div class="item-inner"><div class="item-title">iPhone 储存空间</div><div class="item-after">128 GB</div></div></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>`
+  },
+  'dialog-alert': {
+    label: 'Dialog Alert（iOS 原生系统弹窗）',
+    html: `<div class="page">
+      <div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner"><div class="title">系统弹窗</div></div></div>
+      <div class="page-content"><div class="block"><p>背景页面内容（Framework7 原版 .dialog-backdrop + .dialog）</p></div></div>
+      <div class="dialog-backdrop backdrop-in" style="position:absolute"></div>
+      <div class="dialog dialog-buttons-2 modal-in" style="position:absolute;display:block;top:50%;margin-top:-78px">
+        <div class="dialog-inner">
+          <div class="dialog-title">提示标题</div>
+          <div class="dialog-text">这是 Framework7 v9.4.0 原版 iOS Alert 系统弹窗组件，可替换任意真实提示文案。</div>
+        </div>
+        <div class="dialog-buttons">
+          <span class="dialog-button">取消</span>
+          <span class="dialog-button dialog-button-bold">好</span>
+        </div>
+      </div>
+    </div>`
+  },
+  'actions': {
+    label: 'Action Sheet（iOS 底部操作菜单）',
+    html: `<div class="page">
+      <div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner"><div class="title">操作表</div></div></div>
+      <div class="page-content"></div>
+      <div class="actions-backdrop backdrop-in" style="position:absolute"></div>
+      <div class="actions-modal modal-in" style="position:absolute;display:block;bottom:0">
+        <div class="actions-group">
+          <div class="actions-label">请选择一项操作</div>
+          <div class="actions-button actions-button-bold"><div class="actions-button-text">存储到“文件”</div></div>
+          <div class="actions-button"><div class="actions-button-text">拷贝项目</div></div>
+          <div class="actions-button color-red"><div class="actions-button-text">删除</div></div>
+        </div>
+        <div class="actions-group">
+          <div class="actions-button actions-button-bold"><div class="actions-button-text">取消</div></div>
+        </div>
+      </div>
+    </div>`
+  },
+  'sheet': {
+    label: 'Sheet Modal（iOS 底部抽屉面板）',
+    html: `<div class="page">
+      <div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner"><div class="title">底部抽屉</div></div></div>
+      <div class="page-content"></div>
+      <div class="sheet-backdrop backdrop-in" style="position:absolute"></div>
+      <div class="sheet-modal modal-in" style="position:absolute;display:block;height:250px;bottom:0">
+        <div class="toolbar"><div class="toolbar-inner"><div class="left"></div><div class="right"><a class="link">完成</a></div></div></div>
+        <div class="sheet-modal-inner">
+          <div class="block">
+            <p><b>Sheet Modal 底部抽屉</b></p>
+            <p>Framework7 原版 iOS 底部弹出面板，常用于展示详情说明、参数选择或快捷操作。</p>
+          </div>
+        </div>
+      </div>
+    </div>`
+  },
+  'notification': {
+    label: 'Notification（iOS 顶部系统通知条）',
+    html: `<div class="page">
+      <div class="page-content" style="background:linear-gradient(160deg,#64748b,#1e293b)"></div>
+      <div class="notification modal-in" style="position:absolute;display:block;top:14px">
+        <div class="notification-header">
+          <div class="notification-icon"><span style="display:inline-block;width:18px;height:18px;border-radius:4px;background:#007aff"></span></div>
+          <div class="notification-title">系统通知</div>
+          <div class="notification-title-right-text">现在</div>
+        </div>
+        <div class="notification-content">
+          <div class="notification-subtitle">新消息提醒</div>
+          <div class="notification-text">Framework7 v9.4.0 原版 iOS 顶部毛玻璃横幅通知组件。</div>
+        </div>
+      </div>
+    </div>`
+  },
+  'toggle': {
+    label: 'Toggle（iOS 原生开关与表单列表）',
+    html: `<div class="page">
+      <div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner"><div class="title">原生开关</div></div></div>
+      <div class="page-content">
+        <div class="block-title">Toggle Switches</div>
+        <div class="list list-strong list-inset list-dividers-ios">
+          <ul>
+            <li class="item-content"><div class="item-inner"><div class="item-title">无线局域网</div><div class="item-after"><label class="toggle toggle-init"><input type="checkbox" checked><span class="toggle-icon"></span></label></div></div></li>
+            <li class="item-content"><div class="item-inner"><div class="item-title">蓝牙</div><div class="item-after"><label class="toggle toggle-init color-blue"><input type="checkbox" checked><span class="toggle-icon"></span></label></div></div></li>
+            <li class="item-content"><div class="item-inner"><div class="item-title">飞行模式</div><div class="item-after"><label class="toggle toggle-init color-orange"><input type="checkbox"><span class="toggle-icon"></span></label></div></div></li>
+            <li class="item-content"><div class="item-inner"><div class="item-title">深色外观</div><div class="item-after"><label class="toggle toggle-init color-purple"><input type="checkbox" checked><span class="toggle-icon"></span></label></div></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>`
+  },
+  'segmented': {
+    label: 'Segmented Control（iOS 分段切换控制器）',
+    html: `<div class="page">
+      <div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner"><div class="title">分段控制器</div></div></div>
+      <div class="page-content">
+        <div class="block block-strong-ios block-outline-ios">
+          <p class="segmented segmented-strong">
+            <button class="button button-active">日</button>
+            <button class="button">周</button>
+            <button class="button">月</button>
+            <span class="segmented-highlight" style="width:33.33%"></span>
+          </p>
+          <p class="segmented segmented-round" style="margin-top:20px">
+            <button class="button button-round button-outline button-active">全部</button>
+            <button class="button button-round button-outline">照片</button>
+            <button class="button button-round button-outline">视频</button>
+          </p>
+        </div>
+      </div>
+    </div>`
+  },
+  'progressbar': {
+    label: 'Progressbar（iOS 原生进度条）',
+    html: `<div class="page">
+      <div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner"><div class="title">进度条</div></div></div>
+      <div class="page-content">
+        <div class="block-title">确定进度（Determinate）</div>
+        <div class="block block-strong-ios block-outline-ios">
+          <p><span class="progressbar" data-progress="68"><span style="transform:translate3d(-32%,0,0)"></span></span></p>
+          <p style="margin-top:18px"><span class="progressbar color-green" data-progress="88"><span style="transform:translate3d(-12%,0,0)"></span></span></p>
+        </div>
+        <div class="block-title">不确定加载（Infinite）</div>
+        <div class="block block-strong-ios block-outline-ios">
+          <p><span class="progressbar-infinite"></span></p>
+          <p style="margin-top:18px"><span class="progressbar-infinite color-multi"></span></p>
+        </div>
+      </div>
+    </div>`
+  },
+  'card': {
+    label: 'Cards（iOS 原生信息卡片）',
+    html: `<div class="page">
+      <div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner"><div class="title">原生卡片</div></div></div>
+      <div class="page-content">
+        <div class="card card-outline-md">
+          <div class="card-header">卡片标题</div>
+          <div class="card-content card-content-padding">Framework7 原版 iOS 卡片组件，包含标准圆角、内边距与页眉页脚分割线。</div>
+          <div class="card-footer"><span>辅助信息</span><a class="link">查看详情</a></div>
+        </div>
+      </div>
+    </div>`
+  },
+  'searchbar': {
+    label: 'Searchbar（iOS 原生搜索栏）',
+    html: `<div class="page">
+      <div class="navbar">
+        <div class="navbar-bg"></div>
+        <div class="navbar-inner">
+          <div class="title">浏览</div>
+          <div class="subnavbar">
+            <form class="searchbar searchbar-enabled">
+              <div class="searchbar-inner">
+                <div class="searchbar-input-wrap">
+                  <input type="search" placeholder="搜索" value="照片">
+                  <i class="searchbar-icon"></i>
+                  <span class="input-clear-button"></span>
+                </div>
+                <span class="searchbar-disable-button">取消</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="page-content">
+        <div class="list list-strong list-inset list-dividers-ios">
+          <ul>
+            <li class="item-content"><div class="item-inner"><div class="item-title">最近项目</div></div></li>
+            <li class="item-content"><div class="item-inner"><div class="item-title">我的 iPhone</div></div></li>
+            <li class="item-content"><div class="item-inner"><div class="item-title">iCloud 云盘</div></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>`
+  },
+  'tabbar': {
+    label: 'Tabbar（iOS 底部毛玻璃标签栏）',
+    html: `<div class="page">
+      <div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner"><div class="title">底部标签栏</div></div></div>
+      <div class="toolbar tabbar toolbar-bottom">
+        <div class="toolbar-inner">
+          <a class="tab-link tab-link-active"><span class="tabbar-label">最近项目</span></a>
+          <a class="tab-link"><span class="tabbar-label">共享</span></a>
+          <a class="tab-link"><span class="tabbar-label">浏览</span></a>
+        </div>
+      </div>
+      <div class="page-content">
+        <div class="block"><p>Framework7 原版底部 Tabbar，带原生毛玻璃背板与选中态高亮。</p></div>
+      </div>
+    </div>`
+  },
+  'toast': {
+    label: 'Toast（iOS 底部轻提示）',
+    html: `<div class="page">
+      <div class="navbar"><div class="navbar-bg"></div><div class="navbar-inner"><div class="title">轻提示</div></div></div>
+      <div class="page-content"></div>
+      <div class="toast toast-bottom modal-in" style="position:absolute;display:block;bottom:20px">
+        <div class="toast-content">
+          <div class="toast-text">已完成复制</div>
+          <button class="toast-button button">关闭</button>
+        </div>
+      </div>
+    </div>`
+  }
+};
+
+const q = new URLSearchParams(location.search);
+const key = q.get('c') || 'navbar-list';
+const d = DEMOS[key] || DEMOS['navbar-list'];
+document.getElementById('shell').innerHTML = d.html;
+document.getElementById('tag').textContent = `${d.label} · framework7io/framework7 v9.4.0 (MIT)`;
+
+const stage = document.getElementById('stage');
+function fit() { const s = Math.min(innerWidth / 960, innerHeight / 540); stage.style.transform = `translate(-50%,-50%) scale(${s})`; }
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

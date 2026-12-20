@@ -1,0 +1,168 @@
+{
+  "collection": "devices-css",
+  "title": "Devices.css 纯 CSS 真机外框",
+  "license": "MIT © Yan Zhu (@picturepan2)",
+  "url": "https://github.com/picturepan2/devices.css",
+  "entries": [
+    {
+      "id": "DEV-01",
+      "type": "layout",
+      "name": { "zh": "iPhone X 纯 CSS 真机外框", "en": "iPhone X Frame (devices.css)" },
+      "category": "Devices.css · Apple 真机外框",
+      "tags": ["iphone", "ios", "mockup", "device-frame", "css", "真机外框", "手机框"],
+      "scenes": ["套真机录屏", "产品演示", "功能展示"],
+      "reuse": "A",
+      "summary": "来自 GitHub 开源库 picturepan2/devices.css 的原版纯 CSS iPhone 外框，直接把你的真实 iPhone 录屏或网页画面放进 .device-screen 即可。",
+      "ask": "请使用 DEV-01（picturepan2/devices.css 的 .device-iphone-x）真机外框包裹我提供的真实手机录屏画面。",
+      "prompt": "Wrap the real mobile screen recording/UI inside picturepan2/devices.css pure CSS frame: <div class=\"device device-iphone-x\"><div class=\"device-frame\"><video class=\"device-screen\" .../></div><div class=\"device-stripe\"></div><div class=\"device-header\"></div><div class=\"device-sensors\"></div><div class=\"device-btns\"></div><div class=\"device-power\"></div></div>.",
+      "config": {
+        "css": "vendor/devices-css/devices.min.css",
+        "class": "device device-iphone-x",
+        "variants": ["默认深空灰"],
+        "notes": "零图片依赖，原版 MIT CSS，适合在 HTML 视频动画中套真实录屏"
+      },
+      "demo": "vendor/devices-css/viewer.html?d=iphone-x",
+      "source": {
+        "platform": "GitHub",
+        "title": "picturepan2/devices.css",
+        "url": "https://github.com/picturepan2/devices.css",
+        "author": "Yan Zhu (@picturepan2)",
+        "license": "MIT"
+      },
+      "collection": "devices-css",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "DEV-02",
+      "type": "layout",
+      "name": { "zh": "iPhone 8 银色纯 CSS 外框", "en": "iPhone 8 Silver (devices.css)" },
+      "category": "Devices.css · Apple 真机外框",
+      "tags": ["iphone", "ios", "mockup", "device-frame", "css", "银色", "手机框"],
+      "scenes": ["套真机录屏", "经典机型对比"],
+      "reuse": "A",
+      "summary": "来自 picturepan2/devices.css 原版的银色 iPhone 8 纯 CSS 外框（含 Home 键），零图片依赖。",
+      "ask": "请使用 DEV-02（.device-iphone-8.device-silver）纯 CSS 真机外框包裹真实手机画面。",
+      "prompt": "Use picturepan2/devices.css .device-iphone-8.device-silver pure CSS frame around the real screen content.",
+      "config": {
+        "css": "vendor/devices-css/devices.min.css",
+        "class": "device device-iphone-8 device-silver",
+        "variants": ["device-silver", "device-gold", "device-spacegray"]
+      },
+      "demo": "vendor/devices-css/viewer.html?d=iphone-8",
+      "source": {
+        "platform": "GitHub",
+        "title": "picturepan2/devices.css",
+        "url": "https://github.com/picturepan2/devices.css",
+        "author": "Yan Zhu (@picturepan2)",
+        "license": "MIT"
+      },
+      "collection": "devices-css",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "DEV-03",
+      "type": "layout",
+      "name": { "zh": "iPhone 8 金色纯 CSS 外框", "en": "iPhone 8 Gold (devices.css)" },
+      "category": "Devices.css · Apple 真机外框",
+      "tags": ["iphone", "ios", "mockup", "device-frame", "css", "金色", "手机框"],
+      "scenes": ["套真机录屏", "亮色画面展示"],
+      "reuse": "A",
+      "summary": "来自 picturepan2/devices.css 原版的金色 iPhone 8 纯 CSS 外框。",
+      "ask": "请使用 DEV-03（.device-iphone-8.device-gold）纯 CSS 外框展示手机界面。",
+      "prompt": "Use picturepan2/devices.css .device-iphone-8.device-gold pure CSS frame around the real screen content.",
+      "config": {
+        "css": "vendor/devices-css/devices.min.css",
+        "class": "device device-iphone-8 device-gold"
+      },
+      "demo": "vendor/devices-css/viewer.html?d=iphone-8-gold",
+      "source": {
+        "platform": "GitHub",
+        "title": "picturepan2/devices.css",
+        "url": "https://github.com/picturepan2/devices.css",
+        "author": "Yan Zhu (@picturepan2)",
+        "license": "MIT"
+      },
+      "collection": "devices-css",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "DEV-04",
+      "type": "layout",
+      "name": { "zh": "iPad Pro 纯 CSS 外框", "en": "iPad Pro Frame (devices.css)" },
+      "category": "Devices.css · Apple 真机外框",
+      "tags": ["ipad", "ipados", "tablet", "mockup", "device-frame", "css", "平板框"],
+      "scenes": ["平板演示", "三合一U盘多设备展示"],
+      "reuse": "A",
+      "summary": "来自 picturepan2/devices.css 原版的 iPad Pro 纯 CSS 外框，适合演示手机 U 盘 / 移动硬盘跨平板使用场景。",
+      "ask": "请使用 DEV-04（.device-ipad-pro）纯 CSS 外框展示平板端文件读取画面。",
+      "prompt": "Use picturepan2/devices.css .device-ipad-pro.device-spacegray pure CSS frame around the iPad screen recording.",
+      "config": {
+        "css": "vendor/devices-css/devices.min.css",
+        "class": "device device-ipad-pro device-spacegray",
+        "variants": ["device-silver", "device-gold", "device-rosegold", "device-spacegray"]
+      },
+      "demo": "vendor/devices-css/viewer.html?d=ipad-pro",
+      "source": {
+        "platform": "GitHub",
+        "title": "picturepan2/devices.css",
+        "url": "https://github.com/picturepan2/devices.css",
+        "author": "Yan Zhu (@picturepan2)",
+        "license": "MIT"
+      },
+      "collection": "devices-css",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "DEV-05",
+      "type": "layout",
+      "name": { "zh": "MacBook Pro 纯 CSS 外框", "en": "MacBook Pro Frame (devices.css)" },
+      "category": "Devices.css · Apple 真机外框",
+      "tags": ["macbook", "macos", "laptop", "mockup", "device-frame", "css", "电脑框"],
+      "scenes": ["电脑端演示", "三合一U盘跨设备传输"],
+      "reuse": "A",
+      "summary": "来自 picturepan2/devices.css 原版的 MacBook Pro 纯 CSS 外框，适合展示 U 盘插电脑测速或导资料画面。",
+      "ask": "请使用 DEV-05（.device-macbook-pro）纯 CSS 电脑外框展示电脑端实测录屏。",
+      "prompt": "Use picturepan2/devices.css .device-macbook-pro.device-spacegray pure CSS laptop frame around the desktop screen recording.",
+      "config": {
+        "css": "vendor/devices-css/devices.min.css",
+        "class": "device device-macbook-pro device-spacegray"
+      },
+      "demo": "vendor/devices-css/viewer.html?d=macbook-pro",
+      "source": {
+        "platform": "GitHub",
+        "title": "picturepan2/devices.css",
+        "url": "https://github.com/picturepan2/devices.css",
+        "author": "Yan Zhu (@picturepan2)",
+        "license": "MIT"
+      },
+      "collection": "devices-css",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "DEV-06",
+      "type": "layout",
+      "name": { "zh": "Apple Watch 纯 CSS 外框", "en": "Apple Watch Frame (devices.css)" },
+      "category": "Devices.css · Apple 真机外框",
+      "tags": ["apple-watch", "watchos", "mockup", "device-frame", "css", "手表框"],
+      "scenes": ["苹果生态展示", "短提醒演示"],
+      "reuse": "B",
+      "summary": "来自 picturepan2/devices.css 原版的 Apple Watch 纯 CSS 外框。",
+      "ask": "请使用 DEV-06（.device-apple-watch）纯 CSS 手表外框展示短提醒画面。",
+      "prompt": "Use picturepan2/devices.css .device-apple-watch pure CSS frame.",
+      "config": {
+        "css": "vendor/devices-css/devices.min.css",
+        "class": "device device-apple-watch"
+      },
+      "demo": "vendor/devices-css/viewer.html?d=apple-watch",
+      "source": {
+        "platform": "GitHub",
+        "title": "picturepan2/devices.css",
+        "url": "https://github.com/picturepan2/devices.css",
+        "author": "Yan Zhu (@picturepan2)",
+        "license": "MIT"
+      },
+      "collection": "devices-css",
+      "created": "2026-12-20"
+    }
+  ]
+}

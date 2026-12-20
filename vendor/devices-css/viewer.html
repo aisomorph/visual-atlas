@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Devices.css 原版设备外框</title>
+<link rel="stylesheet" href="devices.min.css">
+<style>
+  html,body{margin:0;height:100%;background:#f2f2f7;overflow:hidden}
+  #wrap{position:fixed;inset:0;overflow:hidden}
+  #stage{position:absolute;left:50%;top:50%;width:960px;height:540px;transform-origin:center;overflow:hidden;
+         background:linear-gradient(145deg,#F2F2F7 0%,#E5E7EE 100%);
+         display:grid;place-items:center;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+  .holder{transform-origin:center}
+  .demo-screen{width:100%;height:100%;background:linear-gradient(160deg,#1d4ed8 0%,#0f172a 100%);
+               color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+               text-align:center;padding:24px;box-sizing:border-box}
+  .demo-screen b{font-size:24px;letter-spacing:.02em}
+  .demo-screen small{margin-top:8px;opacity:.75;font-size:14px}
+  .label{position:absolute;left:24px;bottom:18px;font:600 12px/1 ui-monospace,Menlo,monospace;color:#6e6e73;
+         background:rgba(255,255,255,.8);padding:6px 10px;border-radius:8px;border:1px solid rgba(0,0,0,.06)}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="holder" id="holder"></div>
+  <div class="label" id="lbl">picturepan2/devices.css (MIT)</div>
+</div></div>
+<script>
+const DEVICES = {
+  'iphone-x':    { cls: 'device device-iphone-x', scale: 0.54, name: 'iPhone X (.device-iphone-x)' },
+  'iphone-8':    { cls: 'device device-iphone-8 device-silver', scale: 0.54, name: 'iPhone 8 Silver (.device-iphone-8)' },
+  'iphone-8-gold':{ cls: 'device device-iphone-8 device-gold', scale: 0.54, name: 'iPhone 8 Gold (.device-iphone-8.device-gold)' },
+  'ipad-pro':    { cls: 'device device-ipad-pro device-spacegray', scale: 0.56, name: 'iPad Pro (.device-ipad-pro)' },
+  'macbook-pro': { cls: 'device device-macbook-pro device-spacegray', scale: 0.92, name: 'MacBook Pro (.device-macbook-pro)' },
+  'apple-watch': { cls: 'device device-apple-watch', scale: 1.05, name: 'Apple Watch (.device-apple-watch)' },
+};
+const q = new URLSearchParams(location.search);
+const key = q.get('d') || 'iphone-x';
+const d = DEVICES[key] || DEVICES['iphone-x'];
+document.getElementById('lbl').textContent = `${d.name} · picturepan2/devices.css (MIT)`;
+document.getElementById('holder').style.transform = `scale(${d.scale})`;
+document.getElementById('holder').innerHTML = `
+  <div class="${d.cls}">
+    <div class="device-frame">
+      <div class="device-screen demo-screen">
+        <b>替换成你的真实录屏或画面</b>
+        <small>${d.name}</small>
+      </div>
+    </div>
+    <div class="device-stripe"></div>
+    <div class="device-header"></div>
+    <div class="device-sensors"></div>
+    <div class="device-btns"></div>
+    <div class="device-power"></div>
+  </div>`;
+
+const stage = document.getElementById('stage');
+function fit() { const s = Math.min(innerWidth / 960, innerHeight / 540); stage.style.transform = `translate(-50%,-50%) scale(${s})`; }
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>
