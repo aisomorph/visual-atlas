@@ -5,12 +5,12 @@ M-001	motion	数字跳动	Count-up + Emphasis	数据与计数	A	count-up,number,
 M-002	motion	口播缩成画中画	Talking-head to Circular PiP	录屏与口播	A	pip,overlay,talking-head,circle,morph,white-box,口播,画中画,白模	白模动效：全屏口播画面平滑缩小并裁切为圆形悬浮到左下角，同时主画布顺势让出空间展示演示卡片，结尾再还原。
 S-001	style	水墨写意	Ink Wash	东方传统	A	ink,chinese,minimal,rice-paper,calligraphy,seal,水墨,宣纸,国风	宣纸米白底色搭配浓淡晕染墨迹、朱红印章与留白排版，克制雅致，适合人文、历史与哲学类知识短片。
 S-002	style	暗场科技	Aurora Glass	科技未来	A	dark,glassmorphism,aurora,tech,ai,neon,暗场,毛玻璃,极光	深曜石暗底搭配缓慢流动的青紫极光柔光与半透明磨砂玻璃卡片，信息对比度高，适合 AI、算法与前沿科技题材。
-DEV-01	layout	iPhone X 纯 CSS 真机外框	iPhone X Frame (devices.css)	Devices.css · Apple 真机外框	A	iphone,ios,mockup,device-frame,css,真机外框,手机框	来自 GitHub 开源库 picturepan2/devices.css 的原版纯 CSS iPhone 外框，直接把你的真实 iPhone 录屏或网页画面放进 .device-screen 即可。
-DEV-02	layout	iPhone 8 银色纯 CSS 外框	iPhone 8 Silver (devices.css)	Devices.css · Apple 真机外框	A	iphone,ios,mockup,device-frame,css,银色,手机框	来自 picturepan2/devices.css 原版的银色 iPhone 8 纯 CSS 外框（含 Home 键），零图片依赖。
-DEV-03	layout	iPhone 8 金色纯 CSS 外框	iPhone 8 Gold (devices.css)	Devices.css · Apple 真机外框	A	iphone,ios,mockup,device-frame,css,金色,手机框	来自 picturepan2/devices.css 原版的金色 iPhone 8 纯 CSS 外框。
+DEV-01	layout	iPhone 14 Pro 纯 CSS 真机外框	iPhone 14 Pro Frame (devices.css)	Devices.css · Apple 真机外框	A	iphone,iphone-14-pro,ios,mockup,device-frame,css,灵动岛,真机外框,手机框	来自 GitHub 开源库 picturepan2/devices.css 的原版纯 CSS iPhone 14 Pro 外框（带灵动岛），直接把你的真实 iPhone 录屏放进 .device-screen 即可。
+DEV-02	layout	iPhone 14 纯 CSS 真机外框	iPhone 14 Frame (devices.css)	Devices.css · Apple 真机外框	A	iphone,iphone-14,ios,mockup,device-frame,css,手机框	来自 picturepan2/devices.css 原版的 iPhone 14 纯 CSS 外框，支持多色边框切换，零图片依赖。
+DEV-03	layout	iPhone X 纯 CSS 外框	iPhone X Frame (devices.css)	Devices.css · Apple 真机外框	A	iphone,iphone-x,ios,mockup,device-frame,css,手机框	来自 picturepan2/devices.css 原版的 iPhone X 纯 CSS 外框。
 DEV-04	layout	iPad Pro 纯 CSS 外框	iPad Pro Frame (devices.css)	Devices.css · Apple 真机外框	A	ipad,ipados,tablet,mockup,device-frame,css,平板框	来自 picturepan2/devices.css 原版的 iPad Pro 纯 CSS 外框，适合演示手机 U 盘 / 移动硬盘跨平板使用场景。
 DEV-05	layout	MacBook Pro 纯 CSS 外框	MacBook Pro Frame (devices.css)	Devices.css · Apple 真机外框	A	macbook,macos,laptop,mockup,device-frame,css,电脑框	来自 picturepan2/devices.css 原版的 MacBook Pro 纯 CSS 外框，适合展示 U 盘插电脑测速或导资料画面。
-DEV-06	layout	Apple Watch 纯 CSS 外框	Apple Watch Frame (devices.css)	Devices.css · Apple 真机外框	B	apple-watch,watchos,mockup,device-frame,css,手表框	来自 picturepan2/devices.css 原版的 Apple Watch 纯 CSS 外框。
+DEV-06	layout	Apple Watch Ultra 纯 CSS 外框	Apple Watch Ultra (devices.css)	Devices.css · Apple 真机外框	B	apple-watch,watchos,mockup,device-frame,css,手表框	来自 picturepan2/devices.css 原版的 Apple Watch Ultra 纯 CSS 外框。
 F7-01	layout	iOS 大标题导航栏与分组列表	Navbar Large & Inset Grouped List	Framework7 · iOS 原生组件	A	ios,framework7,navbar,settings,list,苹果设置,分组列表	Framework7 v9.4.0 原版 iOS 大标题导航栏（.navbar-large）+ 圆角分组列表（.list-strong.list-inset），1:1 遵循 Apple HIG。
 F7-02	motion	iOS 原生系统弹窗 Alert	iOS Dialog Alert (Framework7)	Framework7 · iOS 原生组件	A	ios,framework7,dialog,alert,popup,系统弹窗	Framework7 v9.4.0 原版 iOS 系统 Alert 弹窗（.dialog.dialog-buttons-2），原生毛玻璃底与双按钮分割线。
 F7-03	motion	iOS 底部操作表 Action Sheet	iOS Action Sheet (Framework7)	Framework7 · iOS 原生组件	A	ios,framework7,action-sheet,menu,底部菜单,存储到文件	Framework7 v9.4.0 原版 iOS 底部弹出操作菜单（.actions-modal），真实 iPhone「存储到文件」等操作均使用此原生交互。
